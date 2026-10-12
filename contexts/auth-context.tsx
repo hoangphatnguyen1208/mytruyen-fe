@@ -129,33 +129,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       const data = await response.json()
 
-      // Backend trả về token sau khi đăng ký thành công
-      if (response.ok && data.data.access_token) {
-        const token = data.data.access_token
+      if (!response.ok || data.success !== true) {
+        return false
+      }
 
-        // Lưu token vào localStorage
-        localStorage.setItem('auth_token', token)
-
-        // Decode JWT để lấy thông tin user
-        setToken(token)
-
-        // Decode JWT để lấy thông tin user
+      // Đăng ký thành công không bắt buộc API trả về token đăng nhập.
+      const token = data.data?.access_token
+      if (token) {
         const userData = getUserFromToken(token)
         if (userData) {
+          setToken(token)
           setUser({
             ...userData,
             email: userData.email || email,
           })
-          setIsLoading(false)
-          return true
         }
       }
-      setIsLoading(false)
-      return false
+      return true
     } catch (error) {
       console.error('Signup error:', error)
-      setIsLoading(false)
       return false
+    } finally {
+      setIsLoading(false)
     }
   }
 

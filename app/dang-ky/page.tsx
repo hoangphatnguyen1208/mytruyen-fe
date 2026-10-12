@@ -20,7 +20,7 @@ export default function SignupPage() {
     const [confirmPassword, setConfirmPassword] = useState("")
     const [agreeTerms, setAgreeTerms] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const { signup } = useAuth()
+    const { signup, getToken } = useAuth()
     const router = useRouter()
     const { toast } = useToast()
 
@@ -52,11 +52,14 @@ export default function SignupPage() {
             const success = await signup(name, email, password)
 
             if (success) {
+                const isLoggedIn = Boolean(getToken())
                 toast({
                     title: "Đăng ký thành công",
-                    description: "Chào mừng bạn đến với My Truyện!",
+                    description: isLoggedIn
+                        ? "Chào mừng bạn đến với My Truyện!"
+                        : "Tài khoản đã được tạo. Vui lòng đăng nhập để tiếp tục.",
                 })
-                router.push("/")
+                router.push(isLoggedIn ? "/" : "/dang-nhap")
             } else {
                 toast({
                     title: "Đăng ký thất bại",
