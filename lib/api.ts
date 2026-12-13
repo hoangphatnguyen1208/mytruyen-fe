@@ -1,6 +1,7 @@
 import {
   AiSearchResult,
   Genre,
+  LatestStory,
   Story,
   ChapterDetail,
   Comment,
@@ -49,6 +50,15 @@ export const api = {
   },
 
   book: {
+    /** The ten stories that got a chapter most recently. */
+    latest: async (): Promise<LatestStory[]> => {
+      const res = await fetchWithMiddleware(`${API_BASE_URL_V1}/books/latest`)
+      if (!res.ok) {
+        throw new Error(`Loading latest stories failed: ${res.status}`)
+      }
+      return (await res.json()).data
+    },
+
     /**
      * One page of stories. The query holds the filters of GET /books.
      */
