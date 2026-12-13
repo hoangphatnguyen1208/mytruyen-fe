@@ -48,7 +48,7 @@ export function Header() {
 
       setIsLoading(true)
       try {
-        const data = await api.search.meili(searchQuery)
+        const { data } = await api.search.books('title', searchQuery, 1, 5)
         setSuggestions(data)
         setShowSuggestions(true)
       } catch (error) {
