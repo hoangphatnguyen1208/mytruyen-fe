@@ -415,7 +415,36 @@ export const api = {
     },
 
     /**
-     * Find stories from a description, with web sources. Takes up to 40 seconds.
+     * Find stories by title, or by what the story is about
+     */
+    books: async (
+      by: 'title' | 'meaning',
+      query: string,
+      page = 1,
+      limit = 20,
+    ): Promise<PaginatedResponse<Story>> => {
+      const route = by === 'title' ? 'title' : 'embedding'
+      const cacheKey = `search_${route}_${query}_${page}_${limit}`
+      const cached = apiCache.get<PaginatedResponse<Story>>(cacheKey)
+      if (cached) return cached
+
+      const params = new URLSearchParams({
+        query,
+        page: String(page),
+        limit: String(limit),
+      })
+      const res = await fetchWithMiddleware(
+        `${API_BASE_URL_V1}/search/${route}?${params}`,
+      )
+      if (!res.ok) throw new Error(`Search failed: ${res.status}`)
+      const { data, pagination } = await res.json()
+      const result = { data, pagination }
+      apiCache.set(cacheKey, result, 3 * 60 * 1000)
+      return result
+    },
+
+    /**
+     * Summarize what the web says about a described story, with sources. Takes up to 40 seconds.
      */
     ai: async (
       query: string,
@@ -428,14 +457,13 @@ export const api = {
       const res = await fetchWithMiddleware(`${API_BASE_URL_V1}/search/ai`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query, mode: 'research' }),
+        body: JSON.stringify({ query, mode: 'overview' }),
         signal,
       })
       if (!res.ok) throw new Error(`AI search failed: ${res.status}`)
       const result: AiSearchResult = await res.json()
-      if (result.claims.length) {
-        apiCache.set(cacheKey, result, 30 * 60 * 1000)
-      }
+      // Every answer uses part of a small daily quota, so keep empty ones too.
+      apiCache.set(cacheKey, result, 30 * 60 * 1000)
       return result
     },
 

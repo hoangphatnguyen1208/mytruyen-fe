@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { BookOpen, ExternalLink, Loader2, Sparkles } from 'lucide-react'
 
@@ -8,12 +8,6 @@ import Link from '@/components/link'
 import { Button } from '@/components/ui/button'
 import { api } from '@/lib/api'
 import type { AiSearchResult, AiStoryMatch } from '@/types/api'
-
-const EMPTY_MESSAGE = {
-  off_topic: 'AI chỉ hỗ trợ tìm truyện. Hãy thử mô tả một truyện bạn nhớ.',
-  insufficient:
-    'AI chưa tìm được truyện phù hợp. Hãy thêm tên nhân vật, thể loại hoặc một tình tiết bạn nhớ.',
-}
 
 function siteName(url: string) {
   return new URL(url).hostname.replace(/^www\./, '')
@@ -64,10 +58,10 @@ function StoryLinks({
 function Answer({ result }: { result: AiSearchResult }) {
   if (!result.claims.length) {
     return (
-      <p>
+      <p className="text-muted-foreground">
         {result.status === 'off_topic'
-          ? EMPTY_MESSAGE.off_topic
-          : EMPTY_MESSAGE.insufficient}
+          ? 'AI chỉ hỗ trợ tìm truyện.'
+          : 'AI chưa tìm được truyện khớp chắc chắn. Hãy thêm tên nhân vật hoặc một tình tiết bạn nhớ.'}
       </p>
     )
   }
@@ -119,80 +113,53 @@ function Answer({ result }: { result: AiSearchResult }) {
   )
 }
 
-/** Asks the AI only when the reader clicks, because each question uses a limited quota. */
-export function AiSearch({ query }: { query: string }) {
+/** A short answer from the web, shown above the stories found by meaning. */
+export function AiSummary({ query }: { query: string }) {
   const [result, setResult] = useState<AiSearchResult | null>(null)
-  const [loading, setLoading] = useState(false)
   const [failed, setFailed] = useState(false)
-  const request = useRef<AbortController | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
-  useEffect(() => () => request.current?.abort(), [])
-
-  const ask = async () => {
+  useEffect(() => {
     const controller = new AbortController()
-    request.current = controller
-    setLoading(true)
     setFailed(false)
-    setResult(null)
-    try {
-      const answer = await api.search.ai(query, controller.signal)
-      if (!controller.signal.aborted) setResult(answer)
-    } catch {
+    api.search.ai(query, controller.signal).then(setResult, () => {
       if (!controller.signal.aborted) setFailed(true)
-    } finally {
-      if (request.current === controller) setLoading(false)
-    }
-  }
-
-  const cancel = () => {
-    request.current?.abort()
-    request.current = null
-    setLoading(false)
-  }
-
-  const unanswered = result && !result.claims.length
+    })
+    return () => controller.abort()
+  }, [query, attempt])
 
   return (
-    <div className="rounded-lg border bg-card p-4 sm:p-6">
+    <section className="mb-6 rounded-lg border bg-card p-4 sm:p-6">
+      <h2 className="mb-3 flex items-center font-semibold">
+        <Sparkles className="mr-2 h-5 w-5 text-primary" />
+        Tóm tắt bằng AI
+      </h2>
       <div aria-live="polite">
-        {loading && (
-          <p className="flex items-center">
-            <Loader2 className="mr-2 h-5 w-5 flex-none animate-spin text-primary" />
-            Đang tìm và đối chiếu nguồn. Việc này có thể mất tới 40 giây.
-          </p>
-        )}
-        {failed && (
-          <p>
-            AI Search đang bận hoặc đã hết lượt. Bạn có thể thử lại sau, hoặc
-            xem kết quả ở tab Tất cả.
-          </p>
-        )}
-        {result && <Answer result={result} />}
-        {!loading && !failed && !result && (
-          <p>
-            Không nhớ tên truyện? AI sẽ tìm trên web theo mô tả của bạn và trả
-            lời kèm nguồn.
+        {result ? (
+          <Answer result={result} />
+        ) : failed ? (
+          <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
+            <p>AI đang bận hoặc đã hết lượt. Bạn vẫn xem được kết quả bên dưới.</p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setAttempt(attempt + 1)}
+            >
+              Thử lại
+            </Button>
+          </div>
+        ) : (
+          <p className="flex items-center text-muted-foreground">
+            <Loader2 className="mr-2 h-4 w-4 flex-none animate-spin" />
+            Đang tìm và đối chiếu nguồn trên web...
           </p>
         )}
       </div>
-
-      {loading ? (
-        <Button variant="outline" className="mt-4" onClick={cancel}>
-          Hủy
-        </Button>
-      ) : (
-        (!result || (unanswered && result.status !== 'off_topic')) && (
-          <Button className="mt-4" onClick={ask}>
-            <Sparkles className="mr-2 h-4 w-4" />
-            {failed || result ? 'Thử lại' : 'Hỏi AI'}
-          </Button>
-        )
-      )}
       {result && result.claims.length > 0 && (
-        <p className="mt-6 text-xs text-muted-foreground">
+        <p className="mt-4 text-xs text-muted-foreground">
           Câu trả lời do AI tổng hợp và có thể sai. Hãy xem nguồn để kiểm tra.
         </p>
       )}
-    </div>
+    </section>
   )
 }
