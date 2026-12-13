@@ -24,6 +24,7 @@ export interface Author {
 export interface Genre {
   id: number
   name: string
+  slug: string
   object_type: string
 }
 

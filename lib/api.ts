@@ -1,5 +1,6 @@
 import {
   AiSearchResult,
+  Genre,
   Story,
   ChapterDetail,
   Comment,
@@ -33,7 +34,36 @@ export function extractYouTubeId(url: string): string | null {
 const fetchWithMiddleware = applyMiddleware([withLogging])
 
 export const api = {
+  genre: {
+    list: async (): Promise<Genre[]> => {
+      const cached = apiCache.get<Genre[]>('genres')
+      if (cached) return cached
+      const res = await fetchWithMiddleware(`${API_BASE_URL_V1}/genres`, {
+        next: { revalidate: 24 * 60 * 60 },
+      })
+      if (!res.ok) throw new Error(`Loading genres failed: ${res.status}`)
+      const genres: Genre[] = (await res.json()).data
+      apiCache.set('genres', genres, 60 * 60 * 1000)
+      return genres
+    },
+  },
+
   book: {
+    /**
+     * One page of stories. The query holds the filters of GET /books.
+     */
+    browse: async (query: string): Promise<PaginatedResponse<Story>> => {
+      const cacheKey = `books_${query}`
+      const cached = apiCache.get<PaginatedResponse<Story>>(cacheKey)
+      if (cached) return cached
+      const res = await fetchWithMiddleware(`${API_BASE_URL_V1}/books?${query}`)
+      if (!res.ok) throw new Error(`Loading stories failed: ${res.status}`)
+      const { data, pagination } = await res.json()
+      const result = { data, pagination }
+      apiCache.set(cacheKey, result, 60 * 1000)
+      return result
+    },
+
     /**
      * Get list books
      * @param page Page number (starting from 1)
