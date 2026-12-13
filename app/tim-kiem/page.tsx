@@ -102,7 +102,7 @@ export default function SearchPage() {
         <div className="py-12 text-center">
           <Search className="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
           <p className="text-xl text-muted-foreground">
-            Nhập từ khóa vào thanh tìm kiếm hoặc sử dụng tìm kiếm bằng giọng nói
+            Nhập tên truyện vào thanh tìm kiếm
           </p>
         </div>
       ) : (

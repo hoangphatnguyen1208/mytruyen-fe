@@ -1,13 +1,12 @@
-import Link from '@/components/link'
-import { BookOpen, Loader, History} from 'lucide-react'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-// import { useAuth } from "@/contexts/auth-context"
-import { SlidingBanner } from '@/components/sliding-banner'
-import { Story, HotStory } from '@/types/api'
-import { StoriesList } from '@/components/stories-list'
+import type { Metadata } from 'next'
+import { Clock, Sparkles, Star } from 'lucide-react'
+
 import { NewChapter } from '@/components/new-chapter'
 import { ReadingHistory } from '@/components/reading-history'
-import { Metadata } from 'next'
+import { Section } from '@/components/section'
+import { SlidingBanner } from '@/components/sliding-banner'
+import { StoriesList } from '@/components/stories-list'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { api } from '@/lib/api'
 
 export const metadata: Metadata = {
@@ -16,87 +15,49 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  // const { user } = useAuth()
-  const [hotListData, newChaptData, completeData, suggestData] =
-    await Promise.all([
-      api.book.getList({ page: 1, limit: 10, sort: '-comment_count' }),
-      api.book.getList({ page: 1, limit: 12, sort: '-new_chap_at' }),
-      api.book.getList({ page: 1, limit: 10, sort: '-rating', status: 2 }),
-      api.book.getList({ page: 1, limit: 10, sort: '-rating' }),
-    ])
+  const [recommended, hot, complete, newest] = await Promise.all([
+    api.book.getList({ page: 1, limit: 10, sort: '-rating' }),
+    api.book.getList({ page: 1, limit: 10, sort: '-comment_count' }),
+    api.book.getList({ page: 1, limit: 10, sort: '-rating', status: 2 }),
+    api.book.getList({ page: 1, limit: 12, sort: '-created_at' }),
+  ])
+  const lists = [
+    { label: 'Đề cử', stories: recommended.data, href: '/de-cu' },
+    { label: 'Truyện hot', stories: hot.data, href: '/truyen-hot' },
+    { label: 'Hoàn thành', stories: complete.data, href: '/truyen-hoan-thanh' },
+  ]
+
   return (
     <div className="container mx-auto px-4 py-6">
+      <h1 className="sr-only">My Truyện - Đọc truyện online</h1>
       <SlidingBanner />
-      <div className="mb-12">
-        <h2 className="mb-4 flex items-center text-xl font-semibold">
-          <History className="mr-2 h-5 w-5 text-primary" />
-          Đọc gần đây
-        </h2>
-        <ReadingHistory />
-      </div>
-      <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="md:col-span-4">
-          <Tabs defaultValue="hot" className="mb-8">
-            <TabsList className="mb-4">
-              <TabsTrigger value="hot">Đề cử</TabsTrigger>
-              <TabsTrigger value="new">Truyện hot</TabsTrigger>
-              <TabsTrigger value="complete">Hoàn Thành</TabsTrigger>
-              {/* {user && (
-                                <TabsTrigger value="my">My Truyện</TabsTrigger>
-                            )} */}
-            </TabsList>
-            <TabsContent value="hot">
-              <StoriesList
-                stories={suggestData.data}
-                vertical={false}
-                href="/de-cu"
-              />
+      <ReadingHistory />
+      <Section title="Truyện nổi bật" icon={Star}>
+        <Tabs defaultValue={lists[0].href}>
+          <TabsList className="mb-4">
+            {lists.map(({ label, href }) => (
+              <TabsTrigger key={href} value={href}>
+                {label}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {lists.map(({ stories, href }) => (
+            <TabsContent key={href} value={href}>
+              <StoriesList stories={stories} vertical={false} href={href} />
             </TabsContent>
-
-            <TabsContent value="new">
-              <StoriesList
-                stories={hotListData.data}
-                vertical={false}
-                href="/truyen-hot"
-              />
-            </TabsContent>
-
-            <TabsContent value="complete">
-              <StoriesList
-                stories={completeData.data}
-                vertical={false}
-                href="/truyen-hoan-thanh"
-              />
-            </TabsContent>
-          </Tabs>
-        </div>
-      </div>
-      <div>
-        <h2 className="flex items-center text-xl font-semibold">
-          <BookOpen className="mr-2 h-5 w-5 text-primary" />
-          Vừa cập nhật
-        </h2>
-        <StoriesList
-          stories={newChaptData.data}
-          vertical={true}
-          href="/truyen-moi-len-chuong"
-        />
-      </div>
-      <div>
-        <div className="flex justify-between">
-          <h2 className="flex items-center text-xl font-semibold">
-            <Loader className="mr-2 h-5 w-5 animate-spin text-primary" />
-            Vừa lên chương
-          </h2>
-          <Link
-            href="/truyen-moi-len-chuong"
-            className="text-sm text-muted-foreground transition-colors hover:text-primary"
-          >
-            Xem tất cả
-          </Link>
-        </div>
+          ))}
+        </Tabs>
+      </Section>
+      <Section title="Vừa lên chương" icon={Clock} href="/truyen-moi-len-chuong">
         <NewChapter />
-      </div>
+      </Section>
+      <Section
+        title="Truyện mới đăng"
+        icon={Sparkles}
+        href="/truyen?sort=-created_at"
+      >
+        <StoriesList stories={newest.data} vertical />
+      </Section>
     </div>
   )
 }

@@ -11,8 +11,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { UserNav } from "@/components/user-nav"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { BookMarked, Clock } from "lucide-react"
 
@@ -40,16 +38,6 @@ export default function ProfilePage() {
 
   return (
     <div className="container mx-auto px-4 py-6">
-      <header className="flex justify-between items-center mb-8">
-        <Link href="/" className="text-2xl font-bold">
-          TruyệnHay
-        </Link>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <UserNav />
-        </div>
-      </header>
-
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-6">Hồ sơ của tôi</h1>
 

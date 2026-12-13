@@ -66,43 +66,32 @@ export function NewChapter() {
     )
   }
   return (
-    <div className="container mx-auto my-4">
+    <div className="divide-y rounded-lg border md:divide-y-0">
       {stories.map((story) => (
+        // Two lines on phones, one row of columns from md up.
         <div
-          className="grid min-h-10 grid-cols-12 gap-2 px-2 hover:bg-muted"
           key={story.id}
+          className="flex flex-wrap gap-x-3 px-3 py-2 text-sm text-muted-foreground hover:bg-muted md:grid md:grid-cols-12 md:items-center"
         >
-          <div className="col-span-1 flex items-center">
-            <span className="truncate text-sm text-muted-foreground">
-              {story.genre}
-            </span>
-          </div>
-          <div className="col-span-6 flex items-center">
-            <a
-              href={`/truyen/${story.slug}`}
-              className="truncate text-sm font-medium hover:text-primary"
-            >
-              {story.name}
-            </a>
-          </div>
-          <div className="col-span-2 flex items-center">
-            <span className="block w-full truncate text-sm text-muted-foreground">
-              {story.author}
-            </span>
-          </div>
-          <div className="col-span-2 flex items-center">
-            <span className="truncate text-sm text-muted-foreground">
-              Chương {story.chapter_count}
-            </span>
-          </div>
-          <div className="col-span-1 flex items-center">
-            <span className="truncate text-sm text-muted-foreground">
-              {formatDistanceToNow(new Date(story.new_chap_at), {
-                addSuffix: true,
-                locale: vi,
-              })}
-            </span>
-          </div>
+          <span className="hidden truncate md:col-span-2 md:block">
+            {story.genre}
+          </span>
+          <a
+            href={`/truyen/${story.slug}`}
+            className="w-full truncate font-medium text-foreground hover:text-primary md:col-span-4 md:w-auto"
+          >
+            {story.name}
+          </a>
+          <span className="hidden truncate md:col-span-2 md:block">
+            {story.author}
+          </span>
+          <span className="md:col-span-2">Chương {story.chapter_count}</span>
+          <span className="ml-auto md:col-span-2 md:ml-0 md:text-right">
+            {formatDistanceToNow(new Date(story.new_chap_at), {
+              addSuffix: true,
+              locale: vi,
+            })}
+          </span>
         </div>
       ))}
     </div>

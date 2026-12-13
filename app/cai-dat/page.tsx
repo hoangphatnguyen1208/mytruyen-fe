@@ -1,14 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
 import { useAuthGuard } from "@/hooks/use-auth-guard"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ThemeToggle } from "@/components/theme-toggle"
-import { UserNav } from "@/components/user-nav"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 
@@ -56,16 +53,6 @@ export default function SettingsPage() {
 
   return (
     <div className="container mx-auto px-4 py-6">
-      <header className="flex justify-between items-center mb-8">
-        <Link href="/" className="text-2xl font-bold">
-          TruyệnHay
-        </Link>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <UserNav />
-        </div>
-      </header>
-
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-6">Cài đặt</h1>
 

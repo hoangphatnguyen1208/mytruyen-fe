@@ -1,10 +1,9 @@
 import Link from '@/components/link'
-import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react'
+import { ArrowLeft, ArrowRight, List } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import type { Metadata } from 'next'
 import { NotFound } from '@/components/not-found'
-import { BackToTop } from '@/components/back-to-top'
 import { ReadingContent } from '@/components/reading-content'
 import { ReadingTracker } from '@/components/reading-tracker'
 import { api } from '@/lib/api'
@@ -51,125 +50,106 @@ export default async function ChapterPage({ params }: Props) {
         return <NotFound message="Truyện không tồn tại" />
     }
 
-    // Get previous and next chapter IDs for navigation
-    const prevChapterId = navigation.prev?.index || null
-    const nextChapterId = navigation.next?.index || null
+    const name = chapterDetail?.name?.trim() ?? ''
+    // Most chapter names already start with their number.
+    const title = /^chương\s/i.test(name)
+        ? name
+        : `Chương ${chapterId}${name && `: ${name}`}`
+    const chapterNav = (
+        <ChapterNav
+            slug={slug}
+            prev={navigation.prev?.index}
+            next={navigation.next?.index}
+        />
+    )
 
     return (
-        <div className="mx-auto max-w-6xl px-4 py-6">
-            {' '}
-            <header className="mb-6 flex items-center justify-between">
-                <div>
-                    <h1 className="text-2xl font-bold">{story.name}</h1>
-                    <p className="text-muted-foreground">
-                        Chương {chapterId}: {chapterDetail?.name || ''}
-                    </p>
-                </div>
+        // About 75 letters per line at the default size, which is comfortable to read.
+        <div className="mx-auto max-w-3xl px-4 py-6">
+            <header className="mb-6">
                 <Link
                     href={`/truyen/${slug}`}
-                    className="flex items-center text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground hover:text-primary"
                 >
-                    <BookOpen className="mr-1 h-4 w-4" />
-                    <span className="text-sm">Thông tin truyện</span>
+                    {story.name}
                 </Link>
+                <h1 className="text-2xl font-bold">{title}</h1>
             </header>
-            {/* Chapter navigation */}
-            <div className="mb-6 flex justify-between">
-                {prevChapterId ? (
-                    <Button variant="outline" asChild>
-                        <Link
-                            href={`/truyen/${slug}/chuong/${prevChapterId}`}
-                            className="flex items-center"
-                        >
-                            <ArrowLeft className="mr-2 h-4 w-4" />
-                            Chương trước
-                        </Link>
-                    </Button>
-                ) : (
-                    <Button variant="outline" disabled>
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        Chương trước
-                    </Button>
-                )}
-
-                {nextChapterId ? (
-                    <Button variant="outline" asChild>
-                        <Link
-                            href={`/truyen/${slug}/chuong/${nextChapterId}`}
-                            className="flex items-center"
-                        >
-                            Chương tiếp
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                        </Link>
-                    </Button>
-                ) : (
-                    <Button variant="outline" disabled>
-                        Chương tiếp
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                )}
-            </div>{' '}
+            {chapterNav}
             {/* Invisible component to track reading progress */}
             <ReadingTracker
                 story={story}
                 chapterId={chapterId}
                 chapterName={chapterDetail?.name}
             />
-            {/* Chapter content */}
             <ReadingContent
                 content={DEMO_CHAPTER_CONTENT}
                 slug={slug}
                 chapterId={chapterId}
             />
-            {/* Bottom chapter navigation */}
-            <div className="mb-6 flex justify-between">
-                {prevChapterId ? (
-                    <Button variant="outline" asChild>
-                        <Link
-                            href={`/truyen/${slug}/chuong/${prevChapterId}`}
-                            className="flex items-center"
-                        >
-                            <ArrowLeft className="mr-2 h-4 w-4" />
-                            Chương trước
-                        </Link>
-                    </Button>
-                ) : (
-                    <Button variant="outline" disabled>
-                        <ArrowLeft className="mr-2 h-4 w-4" />
-                        Chương trước
-                    </Button>
-                )}
-
-                {nextChapterId ? (
-                    <Button variant="outline" asChild>
-                        <Link
-                            href={`/truyen/${slug}/chuong/${nextChapterId}`}
-                            className="flex items-center"
-                        >
-                            Chương tiếp
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                        </Link>
-                    </Button>
-                ) : (
-                    <Button variant="outline" disabled>
-                        Chương tiếp
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                )}
-            </div>{' '}
-            {/* Return to story link */}
-            <div className="text-center">
-                <Button variant="link" asChild>
-                    <Link
-                        href={`/truyen/${slug}`}
-                        className="flex items-center justify-center"
-                    >
-                        <BookOpen className="mr-2 h-4 w-4" />
-                        Quay lại trang thông tin truyện
-                    </Link>
-                </Button>
-            </div>
-            <BackToTop />
+            {chapterNav}
         </div>
+    )
+}
+
+function ChapterNav({
+    slug,
+    prev,
+    next,
+}: {
+    slug: string
+    prev?: number
+    next?: number
+}) {
+    return (
+        <nav
+            aria-label="Chuyển chương"
+            className="mb-6 grid grid-cols-3 gap-2 sm:gap-3"
+        >
+            <Button variant="outline" asChild={!!prev} disabled={!prev}>
+                {prev ? (
+                    <Link href={`/truyen/${slug}/chuong/${prev}`}>
+                        <PrevLabel />
+                    </Link>
+                ) : (
+                    <PrevLabel />
+                )}
+            </Button>
+            <Button variant="outline" asChild>
+                <Link href={`/truyen/${slug}#danh-sach-chuong`}>
+                    <List className="mr-2 h-4 w-4" />
+                    Mục lục
+                </Link>
+            </Button>
+            <Button variant="outline" asChild={!!next} disabled={!next}>
+                {next ? (
+                    <Link href={`/truyen/${slug}/chuong/${next}`}>
+                        <NextLabel />
+                    </Link>
+                ) : (
+                    <NextLabel />
+                )}
+            </Button>
+        </nav>
+    )
+}
+
+function PrevLabel() {
+    return (
+        <>
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            <span className="sm:hidden">Trước</span>
+            <span className="hidden sm:inline">Chương trước</span>
+        </>
+    )
+}
+
+function NextLabel() {
+    return (
+        <>
+            <span className="sm:hidden">Tiếp</span>
+            <span className="hidden sm:inline">Chương tiếp</span>
+            <ArrowRight className="ml-2 h-4 w-4" />
+        </>
     )
 }

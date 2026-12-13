@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 export function StoryCardHorizontal({ story }: { story: Story }) {
   return (
-    <div className="flex items-stretch overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-md">
+    <div className="flex w-full items-stretch overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-md">
       <Link href={`/truyen/${story.slug}`} className="group flex w-full min-w-0">
         <div className="relative w-24 flex-none overflow-hidden sm:w-32">
           <Image
