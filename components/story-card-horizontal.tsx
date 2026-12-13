@@ -6,8 +6,8 @@ import Image from 'next/image'
 export function StoryCardHorizontal({ story }: { story: Story }) {
   return (
     <div className="flex items-stretch overflow-hidden rounded-lg border bg-card transition-shadow hover:shadow-md">
-      <Link href={`/truyen/${story.slug}`} className="group flex">
-        <div className="relative w-32 overflow-hidden">
+      <Link href={`/truyen/${story.slug}`} className="group flex w-full min-w-0">
+        <div className="relative w-24 flex-none overflow-hidden sm:w-32">
           <Image
             src={story.poster?.[300] || '/placeholder.svg'}
             alt={story.name || 'Poster'}
@@ -15,7 +15,7 @@ export function StoryCardHorizontal({ story }: { story: Story }) {
             fill
           />
         </div>
-        <div className="flex flex-1 flex-col px-2 pb-1 pt-2">
+        <div className="flex min-w-0 flex-1 flex-col px-2 pb-1 pt-2">
           <div className="underline-none flex flex-none items-start justify-between py-1">
             <div>
               <div className="line-clamp-2 text-lg font-semibold group-hover:text-primary">
@@ -25,7 +25,7 @@ export function StoryCardHorizontal({ story }: { story: Story }) {
                 {story.author?.name}
               </p>
             </div>
-            <div className="flex items-center py-1 text-amber-500">
+            <div className="flex flex-none items-center py-1 text-amber-500">
               <Star className="h-4 w-4 fill-current" />
               <span className="ml-1 text-sm">
                 {Number(story.average_rating).toFixed(1)}
@@ -36,7 +36,7 @@ export function StoryCardHorizontal({ story }: { story: Story }) {
             <p className="line-clamp-3 text-sm">{story.synopsis}</p>
           </div>
 
-          <div className="flex flex-none gap-4 py-1 text-xs text-muted-foreground">
+          <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1 py-1 text-xs text-muted-foreground">
             <div className="flex items-center">
               <BookOpen className="mr-1 h-3 w-3" />
               {story.chapter_count} chương
