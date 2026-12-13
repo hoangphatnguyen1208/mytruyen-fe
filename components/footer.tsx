@@ -31,7 +31,7 @@ export function Footer() {
                         <ul className="space-y-2 text-sm">
                             <li>
                                 <Link
-                                    href="/the-loai/tien-hiep"
+                                    href="/category/tien-hiep"
                                     className="text-muted-foreground hover:text-primary"
                                 >
                                     Tiên Hiệp
@@ -39,7 +39,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href="/the-loai/kiem-hiep"
+                                    href="/category/kiem-hiep"
                                     className="text-muted-foreground hover:text-primary"
                                 >
                                     Kiếm Hiệp
@@ -47,7 +47,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href="/the-loai/ngon-tinh"
+                                    href="/category/hien-dai-ngon-tinh"
                                     className="text-muted-foreground hover:text-primary"
                                 >
                                     Ngôn Tình
@@ -55,7 +55,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <Link
-                                    href="/the-loai/do-thi"
+                                    href="/category/do-thi"
                                     className="text-muted-foreground hover:text-primary"
                                 >
                                     Đô Thị

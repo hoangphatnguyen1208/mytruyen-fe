@@ -5,9 +5,7 @@ import { Story } from '@/types/api'
 import { vi } from 'date-fns/locale/vi'
 import { formatDistanceToNow } from 'date-fns'
 import { Loader } from 'lucide-react'
-
-const MYTRUYEN_API_BASE_URL =
-  process.env.NEXT_PUBLIC_MYTRUYEN_API_BASE_URL || 'http://localhost:3000'
+import { API_BASE_URL_V1 } from '@/lib/config'
 
 export function NewChapter() {
   const [newChapters, setNewChapters] = useState([])
@@ -20,7 +18,7 @@ export function NewChapter() {
         page: '1',
         sort: '-new_chap_at',
       })
-      fetch(`${MYTRUYEN_API_BASE_URL}/books?${params.toString()}`)
+      fetch(`${API_BASE_URL_V1}/books?${params.toString()}`)
         .then((res) => res.json())
         .then((data) => {
           setNewChapters(data.data)

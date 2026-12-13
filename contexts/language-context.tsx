@@ -32,13 +32,21 @@ const translations: Translations = {
     vi: "Trang chủ",
     en: "Home",
   },
+  "nav.all": {
+    vi: "Tất Cả Truyện",
+    en: "All Stories",
+  },
+  "nav.recommended": {
+    vi: "Đề Cử",
+    en: "Recommended",
+  },
   "nav.hot": {
     vi: "Truyện Hot",
     en: "Hot Stories",
   },
   "nav.new": {
-    vi: "Truyện Mới",
-    en: "New Stories",
+    vi: "Mới Lên Chương",
+    en: "New Chapters",
   },
   "nav.complete": {
     vi: "Truyện Hoàn Thành",

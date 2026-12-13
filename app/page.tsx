@@ -21,8 +21,8 @@ export default async function Home() {
     await Promise.all([
       api.book.getList({ page: 1, limit: 10, sort: '-comment_count' }),
       api.book.getList({ page: 1, limit: 12, sort: '-new_chap_at' }),
-      api.book.getList({ page: 1, limit: 10, sort: 'average_rating', status: 2 }),
-      api.book.getList({ page: 1, limit: 10, sort: '-average_rating'}),
+      api.book.getList({ page: 1, limit: 10, sort: '-rating', status: 2 }),
+      api.book.getList({ page: 1, limit: 10, sort: '-rating' }),
     ])
   return (
     <div className="container mx-auto px-4 py-6">
@@ -49,7 +49,7 @@ export default async function Home() {
               <StoriesList
                 stories={suggestData.data}
                 vertical={false}
-                href="/truyen-de-cu"
+                href="/de-cu"
               />
             </TabsContent>
 
@@ -79,7 +79,7 @@ export default async function Home() {
         <StoriesList
           stories={newChaptData.data}
           vertical={true}
-          href="/truyen-moi-cap-nhat"
+          href="/truyen-moi-len-chuong"
         />
       </div>
       <div>

@@ -1,5 +1,4 @@
 import Link from '@/components/link'
-import { Clock, BookOpen } from 'lucide-react'
 import { Story } from '../types/api'
 import { StoryCardVertical } from './story-card-vertical'
 import { Button } from './ui/button'
@@ -23,14 +22,7 @@ export function StoriesList({ stories, vertical, href }: Props) {
           />
         ))}
       </div>
-      {/* <div className="flex justify-center mt-6">
-                <Button variant="outline" asChild>
-                    <Link href={href} className="flex items-center gap-1">
-                        Xem tất cả
-                        <ChevronRight className="h-4 w-4" />
-                    </Link>
-                </Button>
-            </div> */}
+      {href && <SeeAll href={href} />}
     </div>
   ) : (
     <div>
@@ -42,14 +34,20 @@ export function StoriesList({ stories, vertical, href }: Props) {
           />
         ))}
       </div>
-      {/* <div className="flex justify-center mt-6">
-                <Button variant="outline" asChild>
-                    <Link href={href} className="flex items-center gap-1">
-                        Xem tất cả
-                        <ChevronRight className="h-4 w-4" />
-                    </Link>
-                </Button>
-            </div> */}
+      {href && <SeeAll href={href} />}
+    </div>
+  )
+}
+
+function SeeAll({ href }: { href: string }) {
+  return (
+    <div className="mt-6 flex justify-center">
+      <Button variant="outline" asChild>
+        <Link href={href}>
+          Xem tất cả
+          <ChevronRight className="ml-1 h-4 w-4" />
+        </Link>
+      </Button>
     </div>
   )
 }

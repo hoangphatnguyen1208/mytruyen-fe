@@ -20,6 +20,15 @@ import { ScrollProgress } from './scrollProgress'
 import { isYouTubeUrl } from '@/lib/api'
 import { api } from '@/lib/api'
 
+const LISTS = [
+  { href: '/truyen', label: 'nav.all' },
+  { href: '/de-cu', label: 'nav.recommended' },
+  { href: '/truyen-hot', label: 'nav.hot' },
+  { href: '/truyen-moi-len-chuong', label: 'nav.new' },
+  { href: '/truyen-hoan-thanh', label: 'nav.complete' },
+  { href: '/categories', label: 'nav.categories' },
+]
+
 export function Header() {
   const { t } = useLanguage()
   const [searchQuery, setSearchQuery] = useState('')
@@ -184,6 +193,17 @@ export function Header() {
         </div>
         {/* Scroll progress bar */}
       </div>
+      <nav className="container mx-auto flex gap-5 overflow-x-auto whitespace-nowrap px-4 pb-2 text-sm">
+        {LISTS.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            className="text-muted-foreground transition-colors hover:text-primary"
+          >
+            {t(label)}
+          </Link>
+        ))}
+      </nav>
       <ScrollProgress />
     </header>
   )

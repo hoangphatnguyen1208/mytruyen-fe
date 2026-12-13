@@ -3,6 +3,8 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /tim-kiem
+# Filter and page combinations of the story lists are endless.
+Disallow: /*?
 Disallow: /truyen/*/chuong/
 Disallow: /truyen/*/chapter/
 
