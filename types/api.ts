@@ -81,6 +81,16 @@ export interface Story {
   status: BookStatus
 }
 
+export interface LatestStory {
+  id: number
+  name: string
+  slug: string
+  author: string | null
+  genre: string | null
+  chapter_count: number
+  new_chap_at: string
+}
+
 export interface HotStory {
   book?: Story
   reading_count?: number
