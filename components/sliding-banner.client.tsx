@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Banner } from "@/types/api"
-import Link from "next/link"
+import Link from "@/components/link"
 
 interface SlidingBannerClientProps {
     banners: Banner[]

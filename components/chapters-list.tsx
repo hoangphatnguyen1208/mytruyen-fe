@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useTransition } from 'react'
 import { ChevronRight, Loader, Search, AlertTriangle } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { ChapterDetail } from '@/types/api'
 import { formatDistanceToNow } from 'date-fns'
 import { vi } from 'date-fns/locale'

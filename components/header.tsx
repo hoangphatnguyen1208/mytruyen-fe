@@ -2,7 +2,7 @@
 
 import type React from 'react'
 
-import Link from 'next/link'
+import Link from '@/components/link'
 import Image from 'next/image'
 import { Search, Book, User, Tag, TrendingUp } from 'lucide-react'
 import { Input } from '@/components/ui/input'

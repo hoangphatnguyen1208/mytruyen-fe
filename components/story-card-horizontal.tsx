@@ -1,5 +1,5 @@
 import { BookOpen, Star, PenLine, MessageSquareText } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Story } from '@/types/api'
 import Image from 'next/image'
 

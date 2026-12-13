@@ -1,9 +1,35 @@
-# Allow all web crawlers but block admin paths
+# Search engines may read the home, story and category pages.
+# Chapters are excluded: there are millions and they all show the same demo text.
 User-agent: *
-Allow: /
 Disallow: /admin/
+Disallow: /tim-kiem
+Disallow: /truyen/*/chuong/
+Disallow: /truyen/*/chapter/
 
-# Sitemaps
-Sitemap: https://mytruyen.vercel.app/sitemap.xml
-Sitemap: https://mytruyen.vercel.app/sitemap-0.xml
-Sitemap: https://mytruyen.vercel.app/sitemap-1.xml
+# AI crawlers and SEO scrapers
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: meta-externalagent
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: PetalBot
+User-agent: Baiduspider
+User-agent: YandexBot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: DataForSeoBot
+User-agent: BLEXBot
+Disallow: /

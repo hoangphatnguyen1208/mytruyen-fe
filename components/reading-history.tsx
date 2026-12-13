@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Clock, BookOpen } from 'lucide-react'
 import { ReadingHistoryItem, getReadingHistory } from '@/lib/reading-history'
 import { formatDistanceToNow } from 'date-fns'
