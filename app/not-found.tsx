@@ -8,7 +8,7 @@ export default function NotFound() {
             <div className="text-center space-y-6">
                 <div className="flex justify-center">
                     <Image
-                        src="/my-truyen-logo.svg"
+                        src="/favicon.ico"
                         alt="My Truyện Logo"
                         width={80}
                         height={80}
@@ -33,17 +33,6 @@ export default function NotFound() {
                     <Button asChild>
                         <Link href="/">Về trang chủ</Link>
                     </Button>
-
-                    <div className="text-xs text-muted-foreground">
-                        <p>
-                            Nếu bạn tin rằng đây là lỗi, vui lòng liên hệ với
-                            chúng tôi.
-                        </p>
-                        <p className="mt-1">
-                            <strong>Lưu ý:</strong> Chúng tôi không chịu trách
-                            nhiệm về nội dung bị mất hoặc liên kết bị hỏng.
-                        </p>
-                    </div>
                 </div>
             </div>
         </div>

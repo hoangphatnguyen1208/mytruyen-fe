@@ -63,7 +63,7 @@ export default function SlidingBannerClient({
             >
                 {banners.map((slide) => (
                     <div className="flex-none w-full flex" key={slide.id}>
-                        <Link href={slide.slug} className="mx-auto">
+                        <Link href={slide.slug} className="w-full">
                             <img
                                 src={
                                     isMobile
@@ -71,7 +71,7 @@ export default function SlidingBannerClient({
                                         : slide.banner_desktop
                                 }
                                 alt={slide.name}
-                                className="object-cover"
+                                className="w-full object-cover"
                             />
                         </Link>
                     </div>

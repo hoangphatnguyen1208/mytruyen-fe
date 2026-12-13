@@ -12,11 +12,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {
-  BookMarked,
+  History,
   LogOut,
   Settings,
   User,
-  LayoutDashboard,
 } from 'lucide-react'
 import Link from '@/components/link'
 import { useRouter } from 'next/navigation'
@@ -31,7 +30,7 @@ export function UserNav() {
         <Button variant="outline" asChild>
           <Link href="/dang-nhap">Đăng nhập</Link>
         </Button>
-        <Button asChild>
+        <Button asChild className="hidden sm:inline-flex">
           <Link href="/dang-ky">Đăng ký</Link>
         </Button>
       </div>
@@ -77,11 +76,11 @@ export function UserNav() {
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link
-            href="/bookmarks"
+            href="/lich-su-doc"
             className="flex w-full cursor-pointer items-center"
           >
-            <BookMarked className="mr-2 h-4 w-4" />
-            <span>Truyện đã lưu</span>
+            <History className="mr-2 h-4 w-4" />
+            <span>Lịch sử đọc</span>
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
@@ -93,17 +92,6 @@ export function UserNav() {
             <span>Cài đặt</span>
           </Link>
         </DropdownMenuItem>
-        {user && (
-          <DropdownMenuItem asChild>
-            <Link
-              href="/admin"
-              className="flex w-full cursor-pointer items-center"
-            >
-              <LayoutDashboard className="mr-2 h-4 w-4" />
-              <span>Quản trị viên</span>
-            </Link>
-          </DropdownMenuItem>
-        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
           <LogOut className="mr-2 h-4 w-4" />

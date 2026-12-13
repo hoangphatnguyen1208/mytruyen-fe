@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Loader2, Mail, Lock, BookOpen } from "lucide-react"
+import { Loader2, Mail, Lock } from "lucide-react"
 
 export default function LoginPage() {
     const [email, setEmail] = useState("")
@@ -54,18 +54,11 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="min-h-screen flex flex-col">
-            <div className="w-full flex items-center justify-center p-40">
+        <div className="flex flex-col">
+            <div className="w-full flex items-center justify-center px-4 py-10 md:py-16">
                 <div className="w-full max-w-md">
                     <div className="mb-8 text-center">
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-2 text-2xl font-bold text-primary"
-                        >
-                            <BookOpen className="h-6 w-6" />
-                            <span>My Truyện</span>
-                        </Link>
-                        <h1 className="mt-6 text-2xl font-bold">Đăng nhập</h1>
+                        <h1 className="text-2xl font-bold">Đăng nhập</h1>
                         <p className="mt-2 text-sm text-muted-foreground">
                             Đăng nhập để tiếp tục hành trình đọc truyện của bạn
                         </p>

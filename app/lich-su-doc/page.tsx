@@ -85,7 +85,7 @@ export default function ReadingHistoryPage() {
                                     className="w-full h-full object-cover rounded"
                                 />
                             </div>
-                            <div className="flex flex-col flex-1 justify-between">
+                            <div className="flex min-w-0 flex-col flex-1 justify-between">
                                 <div>
                                     <Link
                                         href={`/truyen/${item.storySlug}`}
@@ -114,7 +114,7 @@ export default function ReadingHistoryPage() {
                                         </Link>
                                     </p>
                                 </div>
-                                <div className="flex gap-2 mt-2">
+                                <div className="flex flex-wrap gap-2 mt-2">
                                     <Button size="sm" asChild>
                                         <Link
                                             href={`/truyen/${item.storySlug}/chuong/${item.chapterId}`}

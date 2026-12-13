@@ -8,26 +8,16 @@ import { Search, Book, User, Tag, TrendingUp } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { UserNav } from '@/components/user-nav'
+import { ListNav } from '@/components/list-nav'
 import { LanguageSwitcher } from '@/components/language-switcher'
-import { AudioSearchDialog } from '@/components/audio-search-dialog'
 import { useLanguage } from '@/contexts/language-context'
 import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { useOnClickOutside } from '@/hooks/use-click-outside'
 import { Story } from '@/types/api'
-import { ScrollProgress } from './scrollProgress'
 import { isYouTubeUrl } from '@/lib/api'
 import { api } from '@/lib/api'
-
-const LISTS = [
-  { href: '/truyen', label: 'nav.all' },
-  { href: '/de-cu', label: 'nav.recommended' },
-  { href: '/truyen-hot', label: 'nav.hot' },
-  { href: '/truyen-moi-len-chuong', label: 'nav.new' },
-  { href: '/truyen-hoan-thanh', label: 'nav.complete' },
-  { href: '/categories', label: 'nav.categories' },
-]
 
 export function Header() {
   const { t } = useLanguage()
@@ -110,29 +100,31 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-background shadow-md">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-4 py-3 md:flex-row">
+    <header className="sticky top-0 z-40 border-b bg-background shadow-sm">
+      <div className="container mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 md:flex-nowrap md:py-3">
         {/* Logo section */}
         <div className="md:w-1/4">
-          <Link href="/" className="flex items-center space-x-3">
+          <Link href="/" className="flex items-center space-x-2 md:space-x-3">
             <Image
               src="/favicon.ico"
               alt="My Truyện Logo"
               width={40}
               height={40}
-              className="h-10 w-10"
+              className="h-8 w-8 md:h-10 md:w-10"
             />
             <div>
-              <h1 className="text-2xl font-bold text-primary">My Truyện</h1>
-              <p className="text-sm text-muted-foreground">
+              <span className="text-xl font-bold text-primary md:text-2xl">
+                My Truyện
+              </span>
+              <p className="hidden text-sm text-muted-foreground lg:block">
                 {t('site.tagline')}
               </p>
             </div>
           </Link>
         </div>
         {/* Search section - centered */}
-        <div className="flex w-full justify-center md:w-2/4">
-          <div ref={searchRef} className="relative w-full max-w-md">
+        <div className="order-last flex w-full justify-center md:order-none md:w-2/4">
+          <div ref={searchRef} className="relative w-full md:max-w-md">
             <form onSubmit={handleSearch} className="flex">
               <div className="relative flex-grow">
                 <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -147,7 +139,7 @@ export function Header() {
                   }
                 />
               </div>
-              <AudioSearchDialog />
+              {/* <AudioSearchDialog /> is hidden while the backend has voice search turned off. */}
               <Button type="submit" className="ml-2">
                 {t('search.button')}
               </Button>
@@ -186,25 +178,13 @@ export function Header() {
           </div>
         </div>
         {/* User controls section */}
-        <div className="flex items-center justify-end gap-2 md:w-1/4">
+        <div className="flex items-center justify-end gap-1 md:w-1/4 md:gap-2">
           <LanguageSwitcher />
           <ThemeToggle />
           <UserNav />
         </div>
-        {/* Scroll progress bar */}
       </div>
-      <nav className="container mx-auto flex gap-5 overflow-x-auto whitespace-nowrap px-4 pb-2 text-sm">
-        {LISTS.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className="text-muted-foreground transition-colors hover:text-primary"
-          >
-            {t(label)}
-          </Link>
-        ))}
-      </nav>
-      <ScrollProgress />
+      <ListNav />
     </header>
   )
 }

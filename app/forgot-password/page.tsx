@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { CheckCircle } from "lucide-react"
 
 export default function ForgotPasswordPage() {
@@ -35,15 +34,8 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4">
+    <div className="flex flex-col items-center justify-center px-4 py-10 md:py-16">
       <div className="w-full max-w-md">
-        <div className="flex justify-between items-center mb-6">
-          <Link href="/" className="text-2xl font-bold">
-            TruyệnHay
-          </Link>
-          <ThemeToggle />
-        </div>
-
         <Card>
           <CardHeader>
             <CardTitle>Quên mật khẩu</CardTitle>

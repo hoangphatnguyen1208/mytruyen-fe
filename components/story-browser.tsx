@@ -311,7 +311,7 @@ function Filter({
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger
         aria-label={label}
-        className="w-[calc(50%-0.375rem)] sm:w-[180px]"
+        className="w-[calc(50%-0.375rem)] sm:w-[160px]"
       >
         <SelectValue placeholder={label} />
       </SelectTrigger>

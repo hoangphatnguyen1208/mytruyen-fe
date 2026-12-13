@@ -7,12 +7,12 @@ import Image from 'next/image'
 
 export function StoryCardVertical({ story }: { story: Story }) {
   return (
-    <div className="flex">
+    <div className="flex min-w-0">
       <Link
         href={`/truyen/${story.slug}`}
-        className="group flex w-[235px] flex-col overflow-hidden rounded-lg border bg-card transition-all hover:shadow-md"
+        className="group flex w-full flex-col overflow-hidden rounded-lg border bg-card transition-all hover:shadow-md"
       >
-        <div className="relative h-72 overflow-hidden">
+        <div className="relative aspect-[3/4] overflow-hidden">
           <Image
             src={story.poster[300] || '/placeholder.svg'}
             alt={story.name}

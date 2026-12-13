@@ -1,13 +1,12 @@
 import Link from "@/components/link"
 import Image from "next/image"
-import { Facebook, Github, Instagram, Twitter } from "lucide-react"
 
 export function Footer() {
     return (
         <footer className="border-t bg-background">
             <div className="container mx-auto px-4 py-8">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    <div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div className="col-span-2 md:col-span-1">
                         <div className="flex items-center space-x-2 mb-4">
                             <Image
                                 src="/favicon.ico"
@@ -114,53 +113,50 @@ export function Footer() {
 
                     <div>
                         <h3 className="text-base font-semibold mb-4">
-                            Kết Nối
+                            Danh Sách
                         </h3>
-                        <div className="flex space-x-4">
-                            <Link
-                                href="https://facebook.com"
-                                className="text-muted-foreground hover:text-primary"
-                            >
-                                <Facebook className="h-5 w-5" />
-                                <span className="sr-only">Facebook</span>
-                            </Link>
-                            <Link
-                                href="https://twitter.com"
-                                className="text-muted-foreground hover:text-primary"
-                            >
-                                <Twitter className="h-5 w-5" />
-                                <span className="sr-only">Twitter</span>
-                            </Link>
-                            <Link
-                                href="https://instagram.com"
-                                className="text-muted-foreground hover:text-primary"
-                            >
-                                <Instagram className="h-5 w-5" />
-                                <span className="sr-only">Instagram</span>
-                            </Link>
-                            <Link
-                                href="https://github.com"
-                                className="text-muted-foreground hover:text-primary"
-                            >
-                                <Github className="h-5 w-5" />
-                                <span className="sr-only">GitHub</span>
-                            </Link>
-                        </div>
-                        <div className="mt-4">
-                            <p className="text-sm text-muted-foreground">
-                                Đăng ký nhận thông báo về truyện mới
-                            </p>
-                            <div className="flex mt-2">
-                                <input
-                                    type="email"
-                                    placeholder="Email của bạn"
-                                    className="px-3 py-2 bg-background border rounded-l-md w-full text-sm focus:outline-none focus:ring-1 focus:ring-primary"
-                                />
-                                <button className="bg-primary text-primary-foreground px-3 py-2 rounded-r-md text-sm">
-                                    Đăng ký
-                                </button>
-                            </div>
-                        </div>
+                        <ul className="space-y-2 text-sm">
+                            <li>
+                                <Link
+                                    href="/truyen"
+                                    className="text-muted-foreground hover:text-primary"
+                                >
+                                    Tất cả truyện
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/de-cu"
+                                    className="text-muted-foreground hover:text-primary"
+                                >
+                                    Truyện đề cử
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/truyen-hot"
+                                    className="text-muted-foreground hover:text-primary"
+                                >
+                                    Truyện hot
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/truyen-moi-len-chuong"
+                                    className="text-muted-foreground hover:text-primary"
+                                >
+                                    Mới lên chương
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
+                                    href="/truyen-hoan-thanh"
+                                    className="text-muted-foreground hover:text-primary"
+                                >
+                                    Truyện hoàn thành
+                                </Link>
+                            </li>
+                        </ul>
                     </div>
                 </div>{" "}
                 <div className="border-t mt-8 pt-6">
