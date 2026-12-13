@@ -4,9 +4,11 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { AiSearch } from '@/components/ai-search'
 import { Story } from '@/types/api'
 import { api } from '@/lib/api'
-import { Search } from 'lucide-react'
+import { Search, Sparkles } from 'lucide-react'
 import { useToast } from '@/hooks/use-toast'
 import { StoryCardHorizontal } from '@/components/story-card-horizontal'
 
@@ -132,27 +134,44 @@ export default function SearchPage() {
           </p>
         </div>
       ) : (
-        <div>
-          {loading ? (
-            <LoadingSkeleton />
-          ) : books.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {books.map((book, index) => (
-                <StoryCardHorizontal
-                  key={book.id || `search-book-${index}`}
-                  story={book}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="py-12 text-center">
-              <Search className="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
-              <p className="text-xl text-muted-foreground">
-                Không tìm thấy kết quả phù hợp
-              </p>
-            </div>
-          )}
-        </div>
+        <Tabs defaultValue="all">
+          <TabsList className="mb-4">
+            <TabsTrigger value="all">Tất cả</TabsTrigger>
+            <TabsTrigger value="ai">
+              <Sparkles className="mr-1 h-4 w-4" />
+              AI Search
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="all">
+            {loading ? (
+              <LoadingSkeleton />
+            ) : books.length > 0 ? (
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                {books.map((book, index) => (
+                  <StoryCardHorizontal
+                    key={book.id || `search-book-${index}`}
+                    story={book}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="py-12 text-center">
+                <Search className="mx-auto mb-4 h-16 w-16 text-muted-foreground/50" />
+                <p className="text-xl text-muted-foreground">
+                  Không tìm thấy kết quả phù hợp
+                </p>
+              </div>
+            )}
+          </TabsContent>
+          {/* Stays mounted so switching tabs keeps a running question and its answer. */}
+          <TabsContent
+            value="ai"
+            forceMount
+            className="data-[state=inactive]:hidden"
+          >
+            <AiSearch key={query} query={query} />
+          </TabsContent>
+        </Tabs>
       )}
     </div>
   )

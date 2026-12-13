@@ -152,6 +152,22 @@ export interface SearchResult {
   metadata: SearchResultMetadata
 }
 
+export interface AiStoryMatch {
+  name: string
+  slug: string
+  author: string | null
+  poster: Record<string, string>
+  chapter_count: number
+  exact: boolean
+}
+
+export interface AiSearchResult {
+  status: 'answered' | 'partial' | 'insufficient' | 'off_topic'
+  claims: { text: string; sources: { title: string; url: string }[] }[]
+  missing: string[]
+  stories?: AiStoryMatch[]
+}
+
 export interface SearchResponse {
   status_code: number
   success: boolean

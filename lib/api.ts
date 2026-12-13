@@ -1,4 +1,5 @@
 import {
+  AiSearchResult,
   Story,
   ChapterDetail,
   Comment,
@@ -411,6 +412,31 @@ export const api = {
         console.error('Error searching content:', error)
         return []
       }
+    },
+
+    /**
+     * Find stories from a description, with web sources. Takes up to 40 seconds.
+     */
+    ai: async (
+      query: string,
+      signal?: AbortSignal,
+    ): Promise<AiSearchResult> => {
+      const cacheKey = `search_ai_${query}`
+      const cached = apiCache.get<AiSearchResult>(cacheKey)
+      if (cached) return cached
+
+      const res = await fetchWithMiddleware(`${API_BASE_URL_V1}/search/ai`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, mode: 'research' }),
+        signal,
+      })
+      if (!res.ok) throw new Error(`AI search failed: ${res.status}`)
+      const result: AiSearchResult = await res.json()
+      if (result.claims.length) {
+        apiCache.set(cacheKey, result, 30 * 60 * 1000)
+      }
+      return result
     },
 
     /**
