@@ -16,7 +16,7 @@ export function StoryCardHorizontal({ story }: { story: Story }) {
           />
         </div>
         <div className="flex min-w-0 flex-1 flex-col px-2 pb-1 pt-2">
-          <div className="underline-none flex flex-none items-start justify-between py-1">
+          <div className="underline-none flex flex-none items-start justify-between gap-2 py-1">
             <div>
               <div className="line-clamp-2 text-lg font-semibold group-hover:text-primary">
                 {story.name}
@@ -25,12 +25,14 @@ export function StoryCardHorizontal({ story }: { story: Story }) {
                 {story.author?.name}
               </p>
             </div>
-            <div className="flex flex-none items-center py-1 text-amber-500">
-              <Star className="h-4 w-4 fill-current" />
-              <span className="ml-1 text-sm">
-                {Number(story.average_rating).toFixed(1)}
-              </span>
-            </div>
+            {Number(story.average_rating) > 0 && (
+              <div className="flex flex-none items-center py-1 text-amber-500">
+                <Star className="h-4 w-4 fill-current" />
+                <span className="ml-1 text-sm">
+                  {Number(story.average_rating).toFixed(1)}
+                </span>
+              </div>
+            )}
           </div>
           <div className="flex flex-1 items-center">
             <p className="line-clamp-3 text-sm">{story.synopsis}</p>

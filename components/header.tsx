@@ -8,24 +8,16 @@ import { Search, Book, User, Tag, TrendingUp } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { UserNav } from '@/components/user-nav'
+import { ListNav } from '@/components/list-nav'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { useLanguage } from '@/contexts/language-context'
 import { useState, useEffect, useRef } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { useOnClickOutside } from '@/hooks/use-click-outside'
 import { Story } from '@/types/api'
 import { isYouTubeUrl } from '@/lib/api'
 import { api } from '@/lib/api'
-
-const LISTS = [
-  { href: '/truyen', label: 'nav.all' },
-  { href: '/de-cu', label: 'nav.recommended' },
-  { href: '/truyen-hot', label: 'nav.hot' },
-  { href: '/truyen-moi-len-chuong', label: 'nav.new' },
-  { href: '/truyen-hoan-thanh', label: 'nav.complete' },
-  { href: '/categories', label: 'nav.categories' },
-]
 
 export function Header() {
   const { t } = useLanguage()
@@ -34,7 +26,6 @@ export function Header() {
   const [showSuggestions, setShowSuggestions] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
-  const pathname = usePathname()
   const searchRef = useRef<HTMLDivElement>(null)
 
   // Close suggestions when clicking outside
@@ -109,7 +100,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-background shadow-md">
+    <header className="sticky top-0 z-40 border-b bg-background shadow-sm">
       <div className="container mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2 md:flex-nowrap md:py-3">
         {/* Logo section */}
         <div className="md:w-1/4">
@@ -193,21 +184,7 @@ export function Header() {
           <UserNav />
         </div>
       </div>
-      <nav
-        aria-label="Danh sách truyện"
-        className="container mx-auto flex gap-5 overflow-x-auto whitespace-nowrap px-4 pb-2 text-sm [scrollbar-width:none]"
-      >
-        {LISTS.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={pathname === href ? 'page' : undefined}
-            className="text-muted-foreground transition-colors hover:text-primary aria-[current=page]:font-medium aria-[current=page]:text-primary"
-          >
-            {t(label)}
-          </Link>
-        ))}
-      </nav>
+      <ListNav />
     </header>
   )
 }

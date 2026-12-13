@@ -33,27 +33,27 @@ const translations: Translations = {
     en: "Home",
   },
   "nav.all": {
-    vi: "Tất Cả Truyện",
+    vi: "Tất cả truyện",
     en: "All Stories",
   },
   "nav.recommended": {
-    vi: "Đề Cử",
+    vi: "Đề cử",
     en: "Recommended",
   },
   "nav.hot": {
-    vi: "Truyện Hot",
+    vi: "Truyện hot",
     en: "Hot Stories",
   },
   "nav.new": {
-    vi: "Mới Lên Chương",
+    vi: "Mới lên chương",
     en: "New Chapters",
   },
   "nav.complete": {
-    vi: "Truyện Hoàn Thành",
+    vi: "Hoàn thành",
     en: "Completed Stories",
   },
   "nav.categories": {
-    vi: "Thể Loại",
+    vi: "Thể loại",
     en: "Categories",
   },
   // User menu
