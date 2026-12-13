@@ -2,6 +2,7 @@
 
 'use client'
 
+import { API_BASE_URL_V1 } from '@/lib/config'
 import {
   createContext,
   useContext,
@@ -33,10 +34,6 @@ type AuthContextType = {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
-
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_MYTRUYEN_API_BASE_URL ||
-  'http://localhost:8000/api/v1'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
@@ -75,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string) => {
     setIsLoading(true)
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      const response = await fetch(`${API_BASE_URL_V1}/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -119,7 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signup = async (name: string, email: string, password: string) => {
     setIsLoading(true)
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/register`, {
+      const response = await fetch(`${API_BASE_URL_V1}/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -164,7 +161,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Có thể gọi API logout nếu backend yêu cầu (để blacklist token)
       // const token = getToken()
       // if (token) {
-      //   await fetch(`${API_BASE_URL}/auth/logout`, {
+      //   await fetch(`${API_BASE_URL_V1}/auth/logout`, {
       //     method: "POST",
       //     headers: { "Authorization": `Bearer ${token}` }
       //   })
