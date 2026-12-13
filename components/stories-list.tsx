@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Clock, BookOpen } from 'lucide-react'
 import { Story } from '../types/api'
 import { StoryCardVertical } from './story-card-vertical'

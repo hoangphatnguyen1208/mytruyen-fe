@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/link"
 import {
     BookOpen,
     Calendar,
@@ -109,11 +109,11 @@ export default async function StoryPage({ params }: Props) {
 
             <div className="mb-6 flex gap-3">
               <Button asChild>
-                <Link href={`/truyen/${story.slug}/chapter/1`}>Đọc từ đầu</Link>
+                <Link href={`/truyen/${story.slug}/chuong/1`}>Đọc từ đầu</Link>
               </Button>
               <Button asChild variant="outline">
                 <Link
-                  href={`/truyen/${story.slug}/chapter/${story.chapter_count}`}
+                  href={`/truyen/${story.slug}/chuong/${story.chapter_count}`}
                 >
                   Chương mới nhất
                 </Link>

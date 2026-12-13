@@ -1,5 +1,5 @@
 import { Clock } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/link'
 import { Story } from '@/types/api'
 import { formatDistanceToNow } from 'date-fns'
 import { vi } from 'date-fns/locale'

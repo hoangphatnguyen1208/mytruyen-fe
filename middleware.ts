@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { isBlockedCrawler } from '@/lib/bots'
 
 /**
  * Decode JWT token (basic decode without verification)
@@ -15,6 +16,10 @@ function decodeJWT(token: string) {
 
 export function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname
+
+  if (isBlockedCrawler(request.headers.get('user-agent'), path)) {
+    return new NextResponse('Automated access is not allowed.', { status: 403 })
+  }
 
   // Kiểm tra nếu đường dẫn bắt đầu bằng /admin
   if (path.startsWith('/admin')) {
@@ -57,5 +62,24 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*'],
+  matcher: [
+    '/admin/:path*',
+    // Pages only, and only for clients that don't look like a browser, so readers never
+    // trigger a middleware run. isBlockedCrawler makes the actual decision.
+    {
+      source: '/((?!_next/|.*\\..*).*)',
+      has: [
+        {
+          type: 'header',
+          key: 'user-agent',
+          value:
+            '.*([Bb][Oo][Tt]|[Cc]rawl|[Ss]pider|[Ss]lurp|[Ss]crap|[Hh]eadless|[Pp]hantom|[Pp]ython|aiohttp|httpx|curl|[Ww]get|[Gg]o-http|[Jj]ava/|okhttp|axios|node-fetch|libwww|meta-external|cohere|[Aa]nthropic|[Pp]erplexity|[Pp]etal).*',
+        },
+      ],
+    },
+    {
+      source: '/truyen/:path*',
+      missing: [{ type: 'header', key: 'user-agent' }],
+    },
+  ],
 }
