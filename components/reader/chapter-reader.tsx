@@ -68,7 +68,8 @@ export function ChapterReader({ story, slug, chapterIndex: routeIndex }: Props) 
   const prefetchedFor = useRef<number | null>(null)
   const saveTimer = useRef<number | undefined>(undefined)
 
-  const { prefs, fontSize, updatePrefs, resetPrefs } = useReaderPreferences()
+  const { prefs, theme, fontSize, updatePrefs, setReaderTheme, resetPrefs } =
+    useReaderPreferences()
   const { view, reload } = useChapter(story.id, index)
   const chapter = view.status === 'ready' ? view.chapter : null
   const hasText = Boolean(chapter && chapter.paragraphs.length > 0)
@@ -253,7 +254,14 @@ export function ChapterReader({ story, slug, chapterIndex: routeIndex }: Props) 
 
   const openToc = () => setPanel('toc')
   const revealBars = () => setBarsVisible(true)
-  const settings = { prefs, fontSize, onChange: updatePrefs, onReset: resetPrefs }
+  const settings = {
+    prefs,
+    theme,
+    fontSize,
+    onChange: updatePrefs,
+    onThemeChange: setReaderTheme,
+    onReset: resetPrefs,
+  }
 
   return (
     <div className={cn(readerSerif.variable, 'min-h-screen')}>
