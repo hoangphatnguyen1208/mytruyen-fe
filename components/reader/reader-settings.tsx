@@ -66,9 +66,11 @@ const ALIGN_OPTIONS: { value: ReaderAlign; label: string; icon: ReactNode }[] = 
 
 interface PanelProps {
   prefs: ReaderPreferences
+  theme: ReaderTheme
   /** The text size in use; prefs.fontSize is null while it follows the screen. */
   fontSize: number
   onChange: (patch: Partial<ReaderPreferences>) => void
+  onThemeChange: (theme: ReaderTheme) => void
   onReset: () => void
 }
 
@@ -107,8 +109,10 @@ export function ReaderSettingsPopover({
 
 export function ReaderSettingsPanel({
   prefs,
+  theme,
   fontSize,
   onChange,
+  onThemeChange,
   onReset,
 }: PanelProps) {
   return (
@@ -129,13 +133,13 @@ export function ReaderSettingsPanel({
       <Section title="Màu nền">
         <div role="group" aria-label="Màu nền" className="grid grid-cols-5 gap-1">
           {THEME_OPTIONS.map((option) => {
-            const selected = prefs.theme === option.value
+            const selected = theme === option.value
             return (
               <button
                 key={option.value}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => onChange({ theme: option.value })}
+                onClick={() => onThemeChange(option.value)}
                 className="flex flex-col items-center gap-1.5 rounded-md py-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span
