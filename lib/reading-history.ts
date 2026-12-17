@@ -13,6 +13,8 @@ export interface ReadingHistoryItem {
     storyPoster?: string
     chapterId: number
     chapterName?: string
+    /** How far into the chapter the reader got, from 0 to 1. */
+    progress?: number
     readAt: string
 }
 
@@ -45,10 +47,19 @@ export function addToReadingHistory(
 
     try {
         const history = getReadingHistory()
+        const previous = history.find(
+            (historyItem) => historyItem.storyId === item.storyId
+        )
 
-        // Complete the item with the current timestamp
+        // Complete the item with the current timestamp, and keep the position reached
+        // when the reader comes back to the same chapter.
         const newItem: ReadingHistoryItem = {
             ...item,
+            progress:
+                item.progress ??
+                (previous?.chapterId === item.chapterId
+                    ? previous.progress
+                    : undefined),
             readAt: new Date().toISOString()
         }
 
@@ -104,5 +115,52 @@ export function removeFromReadingHistory(storyId: number): void {
         )
     } catch (error) {
         console.error("Error removing item from reading history:", error)
+    }
+}
+
+/**
+ * How far the reader got into a chapter, if that chapter is the last one they opened in
+ * the story. Returns null when nothing is saved.
+ */
+export function getReadingProgress(
+    storyId: number | string,
+    chapterId: number
+): number | null {
+    const item = getReadingHistory().find(
+        (historyItem) => String(historyItem.storyId) === String(storyId)
+    )
+    if (!item || item.chapterId !== chapterId) {
+        return null
+    }
+    return typeof item.progress === "number" && Number.isFinite(item.progress)
+        ? Math.min(1, Math.max(0, item.progress))
+        : null
+}
+
+/**
+ * Saves the position reached in a chapter. Only updates the story's entry when it is for
+ * that chapter, so a late save can't overwrite the chapter the reader moved on to.
+ */
+export function saveReadingProgress(
+    storyId: number | string,
+    chapterId: number,
+    progress: number
+): void {
+    if (typeof window === "undefined") {
+        return
+    }
+
+    try {
+        const history = getReadingHistory()
+        const item = history.find(
+            (historyItem) => String(historyItem.storyId) === String(storyId)
+        )
+        if (!item || item.chapterId !== chapterId) {
+            return
+        }
+        item.progress = Math.round(Math.min(1, Math.max(0, progress)) * 1000) / 1000
+        localStorage.setItem(READING_HISTORY_KEY, JSON.stringify(history))
+    } catch (error) {
+        console.error("Error saving reading progress:", error)
     }
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { ChapterReader } from '@/components/chapter-reader'
+import { ChapterReader } from '@/components/reader/chapter-reader'
 import { NotFound } from '@/components/not-found'
 import { api } from '@/lib/api'
 
