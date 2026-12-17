@@ -10,10 +10,14 @@ import { Footer } from '@/components/footer'
 import { BackToTop } from '@/components/back-to-top'
 import { Toaster } from '@/components/ui/toaster'
 import { LanguageProvider } from '@/contexts/language-context'
+import { HideInReader } from '@/components/site-chrome'
+import { READER_BOOTSTRAP_SCRIPT } from '@/lib/reader-preferences'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics } from '@vercel/analytics/react'
 
-const inter = Inter({ subsets: ['latin'] })
+// The vietnamese subset carries the letters with tone marks; without it they fall back to
+// another font in the middle of words.
+const inter = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
   title: 'My Truyện - Nền tảng chia sẻ truyện chữ trực tuyến',
@@ -49,7 +53,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi" suppressHydrationWarning>
-      <body className={`${inter.className} flex min-h-screen flex-col`}>
+      <head>
+        {/* Applies the reader's saved theme and text size before a chapter page paints. */}
+        <script dangerouslySetInnerHTML={{ __html: READER_BOOTSTRAP_SCRIPT }} />
+      </head>
+      <body
+        className={`${inter.className} ${inter.variable} flex min-h-screen flex-col`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -59,11 +69,15 @@ export default function RootLayout({
           <ThemeScript />
           <LanguageProvider>
             <AuthProvider>
-              <Header />
+              <HideInReader>
+                <Header />
+              </HideInReader>
 
               <main className="flex-1 pt-2">{children}</main>
-              <Footer />
-              <BackToTop />
+              <HideInReader>
+                <Footer />
+                <BackToTop />
+              </HideInReader>
               <Toaster />
             </AuthProvider>
           </LanguageProvider>{' '}

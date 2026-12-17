@@ -49,6 +49,127 @@
   }
 }
 
+/*
+ * Reader themes. The chapter page sets data-reader-theme on <html> while it is open (see
+ * lib/reader-preferences.ts), so the whole page and the reader's popovers switch together.
+ * The swatches in components/reader/reader-settings.tsx show the same colours.
+ */
+@layer base {
+  html[data-reader-theme='light'] {
+    --background: 0 0% 100%;
+    --foreground: 213.3 12.7% 13.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 213.3 12.7% 13.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213.3 12.7% 13.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 13% 95.5%;
+    --secondary-foreground: 213.3 12.7% 13.9%;
+    --muted: 220 13% 95.5%;
+    --muted-foreground: 215.3 8.2% 40.6%;
+    --accent: 220 18.7% 93.7%;
+    --accent-foreground: 213.3 12.7% 13.9%;
+    --border: 214.3 14.3% 90.4%;
+    --input: 214.3 14.3% 90.4%;
+    --ring: 221.2 83.2% 53.3%;
+    color-scheme: light;
+  }
+
+  html[data-reader-theme='sepia'] {
+    --background: 40.9 55% 92.2%;
+    --foreground: 31.3 23.2% 19.4%;
+    --card: 41.3 57.1% 94.5%;
+    --card-foreground: 31.3 23.2% 19.4%;
+    --popover: 41.5 61.9% 95.9%;
+    --popover-foreground: 31.3 23.2% 19.4%;
+    --primary: 29.7 52.5% 35.5%;
+    --primary-foreground: 40 78.9% 96.3%;
+    --secondary: 40 45.5% 87.1%;
+    --secondary-foreground: 31.3 23.2% 19.4%;
+    --muted: 40 45.5% 87.1%;
+    --muted-foreground: 35 19.4% 36.5%;
+    --accent: 40.5 45.7% 84.1%;
+    --accent-foreground: 31.3 23.2% 19.4%;
+    --border: 40 39.6% 79.2%;
+    --input: 40 39.6% 79.2%;
+    --ring: 29.7 52.5% 35.5%;
+    color-scheme: light;
+  }
+
+  html[data-reader-theme='green'] {
+    --background: 88.2 32.1% 89.6%;
+    --foreground: 138.5 14.6% 17.5%;
+    --card: 87.7 31.7% 92%;
+    --card-foreground: 138.5 14.6% 17.5%;
+    --popover: 87.3 31.4% 93.1%;
+    --popover-foreground: 138.5 14.6% 17.5%;
+    --primary: 142.4 29.5% 33.9%;
+    --primary-foreground: 93.3 39.1% 95.5%;
+    --secondary: 88.7 29.9% 84.9%;
+    --secondary-foreground: 138.5 14.6% 17.5%;
+    --muted: 88.7 29.9% 84.9%;
+    --muted-foreground: 105.7 12.4% 33.1%;
+    --accent: 87.7 28.9% 82.4%;
+    --accent-foreground: 138.5 14.6% 17.5%;
+    --border: 90 26.8% 78%;
+    --input: 90 26.8% 78%;
+    --ring: 142.4 29.5% 33.9%;
+    color-scheme: light;
+  }
+
+  html[data-reader-theme='dark'] {
+    --background: 220 12% 9.8%;
+    --foreground: 213.3 9.9% 82.2%;
+    --card: 217.5 12.9% 12.2%;
+    --card-foreground: 213.3 9.9% 82.2%;
+    --popover: 217.5 11.8% 13.3%;
+    --popover-foreground: 213.3 9.9% 82.2%;
+    --primary: 219.7 100% 73.9%;
+    --primary-foreground: 219.1 43.4% 10.4%;
+    --secondary: 216 12.5% 15.7%;
+    --secondary-foreground: 216 11.1% 91.2%;
+    --muted: 216 12.5% 15.7%;
+    --muted-foreground: 213.8 8.2% 61.6%;
+    --accent: 215 12.5% 18.8%;
+    --accent-foreground: 216 11.1% 91.2%;
+    --destructive: 0 80.9% 69.2%;
+    --border: 215 11.5% 20.4%;
+    --input: 215 11.5% 20.4%;
+    --ring: 219.7 100% 73.9%;
+    color-scheme: dark;
+  }
+}
+
+/* Reader text. Sizes come from CSS variables set with the reader's preferences. */
+@layer components {
+  .reader-column {
+    max-width: var(--reader-width, 42rem);
+  }
+
+  .reader-article {
+    font-size: var(--reader-font-size, 20px);
+    line-height: var(--reader-line-height, 1.8);
+  }
+
+  .reader-font {
+    font-family: var(--font-reader-serif), 'Noto Serif', Georgia, 'Times New Roman', serif;
+  }
+
+  html[data-reader-font='sans'] .reader-font {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .reader-text > p {
+    margin-bottom: 1em;
+    overflow-wrap: break-word;
+  }
+
+  html[data-reader-align='justify'] .reader-text > p {
+    text-align: justify;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

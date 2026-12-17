@@ -4,6 +4,7 @@ import {
   LatestStory,
   Story,
   ChapterDetail,
+  ChapterListPage,
   ChapterSourceContent,
   Comment,
   SearchResponse,
@@ -295,6 +296,50 @@ export const api = {
     },
   },
   chapter: {
+    /**
+     * One page of a story's chapter list, for the reader's table of contents (browser-side).
+     * Sends no Authorization or Content-Type header, so the browser skips the CORS preflight.
+     */
+    list: async (
+      bookId: number | string,
+      options: {
+        page?: number
+        limit?: number
+        sort?: 'index' | '-index'
+        signal?: AbortSignal
+      } = {},
+    ): Promise<ChapterListPage> => {
+      const { page = 1, limit = 50, sort = 'index', signal } = options
+      const cacheKey = `chapter_list_${bookId}_${page}_${limit}_${sort}`
+      const cached = apiCache.get<ChapterListPage>(cacheKey)
+      if (cached) {
+        return cached
+      }
+
+      const query = new URLSearchParams({
+        page: String(page),
+        limit: String(limit),
+        sort,
+      })
+      const res = await fetch(
+        `${API_BASE_URL_V1}/chapters/id/${bookId}?${query.toString()}`,
+        { headers: { Accept: 'application/json' }, signal },
+      )
+      if (!res.ok) {
+        throw new Error(`Không thể tải mục lục (HTTP ${res.status})`)
+      }
+
+      const payload = await res.json()
+      const result: ChapterListPage = {
+        chapters: payload?.data ?? [],
+        page: payload?.pagination?.page ?? page,
+        total: payload?.pagination?.total_items ?? 0,
+        totalPages: payload?.pagination?.total_pages ?? 0,
+      }
+      apiCache.set(cacheKey, result, 5 * 60 * 1000)
+      return result
+    },
+
     /**
      * Fetch raw encrypted chapter payload directly from mytruyen-be (browser-side only).
      * Decryption happens strictly in the client browser via lib/chapter-crypto.ts.

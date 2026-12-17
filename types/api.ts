@@ -111,6 +111,13 @@ export interface ChapterDetail {
   updated_at: string
 }
 
+export interface ChapterListPage {
+  chapters: ChapterDetail[]
+  page: number
+  total: number
+  totalPages: number
+}
+
 export interface ChapterSourceContent {
   chapter_id: number
   book_id: number
