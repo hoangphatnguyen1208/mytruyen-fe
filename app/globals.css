@@ -143,8 +143,20 @@
 
 /* Reader text. Sizes come from CSS variables set with the reader's preferences. */
 @layer components {
+  /*
+   * The column is a number of text sizes wide, so larger text gets a wider column and a line
+   * keeps about the same number of characters. Phones: the column fills the screen and the
+   * width setting picks the side margin.
+   */
   .reader-column {
-    max-width: var(--reader-width, 42rem);
+    max-width: calc(var(--reader-measure, 46) * var(--reader-font-size, 20px));
+    padding-inline: var(--reader-gutter, 1rem);
+  }
+
+  @media (min-width: 640px) {
+    .reader-column {
+      padding-inline: 2rem;
+    }
   }
 
   .reader-article {

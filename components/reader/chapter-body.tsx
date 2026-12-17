@@ -41,7 +41,7 @@ export const ChapterBody = forwardRef<HTMLElement, BodyProps>(
       <article
         ref={ref}
         onClick={onClick}
-        className="reader-column reader-article mx-auto px-5 pt-20 sm:px-8 sm:pt-24"
+        className="reader-column reader-article mx-auto pt-20 sm:pt-24"
       >
         <header className="mb-8 text-center sm:mb-10">
           <Link
@@ -178,7 +178,7 @@ export function ChapterEndNav({
   return (
     <nav
       aria-label="Chuyển chương"
-      className="reader-column mx-auto mt-12 px-5 pb-28 sm:px-8 md:pb-20"
+      className="reader-column mx-auto mt-12 pb-28 md:pb-20"
     >
       <div className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
         <span className="h-px flex-1 bg-border" />

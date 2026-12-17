@@ -71,8 +71,10 @@ export function ReaderTopBar({
         visible ? 'translate-y-0' : '-translate-y-full',
       )}
     >
-      <div className="mx-auto flex h-14 max-w-5xl items-center gap-1 px-2 sm:gap-2 sm:px-4">
-        <Button variant="ghost" size="icon" className="shrink-0" asChild>
+      {/* Same column as the text, so the bar's edges line up with it. The negative margins
+          put the icons, not their padded hit areas, on the text's edges. */}
+      <div className="reader-column mx-auto flex h-14 items-center gap-1 sm:gap-2">
+        <Button variant="ghost" size="icon" className="-ml-3 shrink-0" asChild>
           <Link href={storyHref} aria-label="Về trang truyện">
             <ArrowLeft />
           </Link>
@@ -86,7 +88,7 @@ export function ReaderTopBar({
           </Link>
           <p className="truncate text-sm font-medium">{title}</p>
         </div>
-        <nav aria-label="Chuyển chương" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Chuyển chương" className="-mr-3 hidden items-center gap-1 md:flex">
           <StepButton
             slug={step.slug}
             index={step.prevIndex}

@@ -36,8 +36,8 @@ export type ReaderLineHeight = (typeof READER_LINE_HEIGHTS)[number]
 export interface ReaderPreferences {
   /** 'auto' follows the site's light or dark theme. */
   theme: ReaderTheme
-  /** Body text size in CSS pixels. */
-  fontSize: number
+  /** Body text size in CSS pixels, or null to follow the screen width (see defaultFontSize). */
+  fontSize: number | null
   lineHeight: ReaderLineHeight
   font: ReaderFont
   width: ReaderWidth
@@ -46,18 +46,51 @@ export interface ReaderPreferences {
 
 export const DEFAULT_READER_PREFS: ReaderPreferences = {
   theme: 'auto',
-  fontSize: 20,
+  fontSize: null,
   lineHeight: 1.8,
   font: 'serif',
   width: 'normal',
   align: 'left',
 }
 
-/** Text column widths. 42rem keeps a line near 65 characters at the default size. */
-export const READER_WIDTH_VALUES: Record<ReaderWidth, string> = {
-  narrow: '36rem',
-  normal: '42rem',
-  wide: '50rem',
+/**
+ * Text size used until the reader picks one: larger on wide laptop and desktop screens, so the
+ * text fills them without lines getting too long to follow.
+ */
+const SCREEN_FONT_SIZES = [
+  { minWidth: 2200, size: 26 },
+  { minWidth: 1600, size: 24 },
+  { minWidth: 1280, size: 22 },
+]
+const BASE_FONT_SIZE = 20
+
+export function defaultFontSize(viewportWidth: number): number {
+  return (
+    SCREEN_FONT_SIZES.find((step) => viewportWidth >= step.minWidth)?.size ??
+    BASE_FONT_SIZE
+  )
+}
+
+export function effectiveFontSize(
+  prefs: ReaderPreferences,
+  viewportWidth: number = typeof window === 'undefined' ? 0 : window.innerWidth,
+): number {
+  return prefs.fontSize ?? defaultFontSize(viewportWidth)
+}
+
+/**
+ * What each width setting means. `measure` caps the column at that many times the text size,
+ * so a line keeps about the same number of characters (about 88 for "normal", near what
+ * Vietnamese reading sites show) whatever the size. `gutter` is the side margin on phones,
+ * where the column always fills the screen.
+ */
+export const READER_WIDTH_VALUES: Record<
+  ReaderWidth,
+  { measure: number; gutter: string }
+> = {
+  narrow: { measure: 36, gutter: '1.5rem' },
+  normal: { measure: 46, gutter: '1rem' },
+  wide: { measure: 56, gutter: '0.75rem' },
 }
 
 /** Chapter pages: /truyen/{slug}/chuong/{index}. */
@@ -87,7 +120,7 @@ export function normalizeReaderPrefs(value: unknown): ReaderPreferences {
   const fontSize =
     typeof raw.fontSize === 'number' && Number.isFinite(raw.fontSize)
       ? clampFontSize(raw.fontSize)
-      : DEFAULT_READER_PREFS.fontSize
+      : null
 
   return {
     theme: pick(READER_THEMES, raw.theme, DEFAULT_READER_PREFS.theme),
@@ -143,9 +176,13 @@ export function applyReaderPrefs(
   }
   root.dataset.readerFont = prefs.font
   root.dataset.readerAlign = prefs.align
-  root.style.setProperty('--reader-font-size', `${prefs.fontSize}px`)
+  root.style.setProperty('--reader-font-size', `${effectiveFontSize(prefs)}px`)
   root.style.setProperty('--reader-line-height', String(prefs.lineHeight))
-  root.style.setProperty('--reader-width', READER_WIDTH_VALUES[prefs.width])
+  root.style.setProperty(
+    '--reader-measure',
+    String(READER_WIDTH_VALUES[prefs.width].measure),
+  )
+  root.style.setProperty('--reader-gutter', READER_WIDTH_VALUES[prefs.width].gutter)
 }
 
 export function clearReaderPrefs(
@@ -156,7 +193,8 @@ export function clearReaderPrefs(
   delete root.dataset.readerAlign
   root.style.removeProperty('--reader-font-size')
   root.style.removeProperty('--reader-line-height')
-  root.style.removeProperty('--reader-width')
+  root.style.removeProperty('--reader-measure')
+  root.style.removeProperty('--reader-gutter')
 }
 
 /**
@@ -176,9 +214,12 @@ var t=o(${JSON.stringify(READER_THEMES)},p.theme,d.theme);
 if(t!=="auto")r.setAttribute("data-reader-theme",t);
 r.setAttribute("data-reader-font",o(${JSON.stringify(READER_FONTS)},p.font,d.font));
 r.setAttribute("data-reader-align",o(${JSON.stringify(READER_ALIGNS)},p.align,d.align));
-var s=typeof p.fontSize==="number"&&isFinite(p.fontSize)?Math.min(${READER_FONT_SIZE.max},Math.max(${READER_FONT_SIZE.min},Math.round(p.fontSize))):d.fontSize;
+var s=${BASE_FONT_SIZE},z=${JSON.stringify(SCREEN_FONT_SIZES)};
+for(var i=0;i<z.length;i++){if(innerWidth>=z[i].minWidth){s=z[i].size;break}}
+if(typeof p.fontSize==="number"&&isFinite(p.fontSize))s=Math.min(${READER_FONT_SIZE.max},Math.max(${READER_FONT_SIZE.min},Math.round(p.fontSize)));
 r.style.setProperty("--reader-font-size",s+"px");
 r.style.setProperty("--reader-line-height",String(o(${JSON.stringify(READER_LINE_HEIGHTS)},p.lineHeight,d.lineHeight)));
-var w=${JSON.stringify(READER_WIDTH_VALUES)};
-r.style.setProperty("--reader-width",w[o(${JSON.stringify(READER_WIDTHS)},p.width,d.width)]);
+var w=${JSON.stringify(READER_WIDTH_VALUES)}[o(${JSON.stringify(READER_WIDTHS)},p.width,d.width)];
+r.style.setProperty("--reader-measure",String(w.measure));
+r.style.setProperty("--reader-gutter",w.gutter);
 }catch(e){}})();`

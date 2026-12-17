@@ -66,6 +66,8 @@ const ALIGN_OPTIONS: { value: ReaderAlign; label: string; icon: ReactNode }[] = 
 
 interface PanelProps {
   prefs: ReaderPreferences
+  /** The text size in use; prefs.fontSize is null while it follows the screen. */
+  fontSize: number
   onChange: (patch: Partial<ReaderPreferences>) => void
   onReset: () => void
 }
@@ -103,7 +105,12 @@ export function ReaderSettingsPopover({
   )
 }
 
-export function ReaderSettingsPanel({ prefs, onChange, onReset }: PanelProps) {
+export function ReaderSettingsPanel({
+  prefs,
+  fontSize,
+  onChange,
+  onReset,
+}: PanelProps) {
   return (
     <div className="space-y-5 p-4">
       <div className="flex items-center justify-between">
@@ -157,15 +164,20 @@ export function ReaderSettingsPanel({ prefs, onChange, onReset }: PanelProps) {
         </div>
       </Section>
 
-      <Section title="Cỡ chữ" aside={`${prefs.fontSize}px`}>
+      <Section
+        title="Cỡ chữ"
+        aside={
+          prefs.fontSize === null ? `${fontSize}px · theo màn hình` : `${fontSize}px`
+        }
+      >
         <div className="flex items-center gap-3">
           <Button
             variant="outline"
             size="icon"
             className="h-9 w-9 shrink-0"
             aria-label="Giảm cỡ chữ"
-            disabled={prefs.fontSize <= READER_FONT_SIZE.min}
-            onClick={() => onChange({ fontSize: prefs.fontSize - 1 })}
+            disabled={fontSize <= READER_FONT_SIZE.min}
+            onClick={() => onChange({ fontSize: fontSize - 1 })}
           >
             <Minus />
           </Button>
@@ -173,7 +185,7 @@ export function ReaderSettingsPanel({ prefs, onChange, onReset }: PanelProps) {
             min={READER_FONT_SIZE.min}
             max={READER_FONT_SIZE.max}
             step={1}
-            value={[prefs.fontSize]}
+            value={[fontSize]}
             onValueChange={([value]) => onChange({ fontSize: value })}
             aria-label="Cỡ chữ"
           />
@@ -182,8 +194,8 @@ export function ReaderSettingsPanel({ prefs, onChange, onReset }: PanelProps) {
             size="icon"
             className="h-9 w-9 shrink-0"
             aria-label="Tăng cỡ chữ"
-            disabled={prefs.fontSize >= READER_FONT_SIZE.max}
-            onClick={() => onChange({ fontSize: prefs.fontSize + 1 })}
+            disabled={fontSize >= READER_FONT_SIZE.max}
+            onClick={() => onChange({ fontSize: fontSize + 1 })}
           >
             <Plus />
           </Button>
@@ -224,8 +236,8 @@ export function ReaderSettingsPanel({ prefs, onChange, onReset }: PanelProps) {
         />
       </Section>
 
-      {/* A phone screen is narrower than every column width, so the choice only shows from md up. */}
-      <Section title="Độ rộng khung chữ" className="hidden md:block">
+      {/* On phones this sets the side margins; on larger screens, how wide the column grows. */}
+      <Section title="Độ rộng khung chữ">
         <Segmented
           label="Độ rộng khung chữ"
           value={prefs.width}
