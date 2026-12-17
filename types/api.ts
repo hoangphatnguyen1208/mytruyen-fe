@@ -102,12 +102,27 @@ export interface ChapterDetail {
   index: number
   word_count: number
   published: boolean
+  source_id?: number | null
   comment_count: number
   book_id: number
   view_count: number
   published_at: string
   created_at: string
   updated_at: string
+}
+
+export interface ChapterSourceContent {
+  chapter_id: number
+  book_id: number
+  index: number
+  name: string
+  source_id: number
+  encrypted_content: string | null
+  encryption: string
+  is_locked: boolean
+  unlock_price: number
+  prev_index: number | null
+  next_index: number | null
 }
 
 export interface Banner {
