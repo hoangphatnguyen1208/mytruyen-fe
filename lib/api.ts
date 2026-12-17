@@ -4,6 +4,7 @@ import {
   LatestStory,
   Story,
   ChapterDetail,
+  ChapterSourceContent,
   Comment,
   SearchResponse,
   SearchResult,
@@ -294,6 +295,48 @@ export const api = {
     },
   },
   chapter: {
+    /**
+     * Fetch raw encrypted chapter payload directly from mytruyen-be (browser-side only).
+     * Decryption happens strictly in the client browser via lib/chapter-crypto.ts.
+     */
+    getSourceContent: async (
+      bookId: number | string,
+      chapterIndex: number | string,
+      options?: { signal?: AbortSignal; bypassCache?: boolean },
+    ): Promise<ChapterSourceContent | null> => {
+      const cacheKey = `chapter_source_${bookId}_${chapterIndex}`
+      if (!options?.bypassCache) {
+        const cached = apiCache.get<ChapterSourceContent>(cacheKey)
+        if (cached) {
+          return cached
+        }
+      }
+
+      const res = await fetch(
+        `${API_BASE_URL_V1}/chapters/source-content/id/${bookId}/${chapterIndex}`,
+        {
+          headers: {
+            Accept: 'application/json',
+          },
+          signal: options?.signal,
+        },
+      )
+
+      if (res.status === 404) {
+        return null
+      }
+      if (!res.ok) {
+        throw new Error(`Không thể tải nội dung chương (HTTP ${res.status})`)
+      }
+
+      const payload = await res.json()
+      const chapterData = (payload?.data ?? null) as ChapterSourceContent | null
+      if (chapterData) {
+        apiCache.set(cacheKey, chapterData, 10 * 60 * 1000)
+      }
+      return chapterData
+    },
+
     /**
      * Get a chapter by its ID
      */
