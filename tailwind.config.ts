@@ -9,6 +9,14 @@ const config: Config = {
     "*.{js,ts,jsx,tsx,mdx}"
   ],
   theme: {
+  	container: {
+  		center: true,
+  		screens: {
+  			md: '768px',
+  			lg: '1024px',
+  			xl: '1200px',
+  		},
+  	},
   	extend: {
   		colors: {
   			background: 'hsl(var(--background))',

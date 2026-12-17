@@ -117,21 +117,6 @@ export function effectiveFontSize(
   return prefs.fontSize ?? defaultFontSize(viewportWidth)
 }
 
-/**
- * What each width setting means. `measure` caps the column at that many times the text size,
- * so a line keeps about the same number of characters (about 88 for "normal", near what
- * Vietnamese reading sites show) whatever the size. `gutter` is the side margin on phones,
- * where the column always fills the screen.
- */
-export const READER_WIDTH_VALUES: Record<
-  ReaderWidth,
-  { measure: number; gutter: string }
-> = {
-  narrow: { measure: 36, gutter: '1.5rem' },
-  normal: { measure: 46, gutter: '1rem' },
-  wide: { measure: 56, gutter: '0.75rem' },
-}
-
 /** Chapter pages: /truyen/{slug}/chuong/{index}. */
 export const READER_PATH_PATTERN = /^\/truyen\/[^/]+\/chuong\/[^/]+\/?$/
 
@@ -263,13 +248,9 @@ export function applyReaderTypography(
 ): void {
   root.dataset.readerFont = prefs.font
   root.dataset.readerAlign = prefs.align
+  root.dataset.readerWidth = prefs.width
   root.style.setProperty('--reader-font-size', `${effectiveFontSize(prefs)}px`)
   root.style.setProperty('--reader-line-height', String(prefs.lineHeight))
-  root.style.setProperty(
-    '--reader-measure',
-    String(READER_WIDTH_VALUES[prefs.width].measure),
-  )
-  root.style.setProperty('--reader-gutter', READER_WIDTH_VALUES[prefs.width].gutter)
 }
 
 export function applyReaderPaper(
@@ -298,10 +279,9 @@ export function clearReaderPrefs(
   delete root.dataset.readerTheme
   delete root.dataset.readerFont
   delete root.dataset.readerAlign
+  delete root.dataset.readerWidth
   root.style.removeProperty('--reader-font-size')
   root.style.removeProperty('--reader-line-height')
-  root.style.removeProperty('--reader-measure')
-  root.style.removeProperty('--reader-gutter')
 }
 
 /**
@@ -336,12 +316,10 @@ var r=document.documentElement;
 if(st==="light")r.setAttribute("data-reader-theme",o(lts,p.paper,d.paper));
 r.setAttribute("data-reader-font",o(${JSON.stringify(READER_FONTS)},p.font,d.font));
 r.setAttribute("data-reader-align",o(${JSON.stringify(READER_ALIGNS)},p.align,d.align));
+r.setAttribute("data-reader-width",o(${JSON.stringify(READER_WIDTHS)},p.width,d.width));
 var s=${BASE_FONT_SIZE},z=${JSON.stringify(SCREEN_FONT_SIZES)};
 for(var i=0;i<z.length;i++){if(innerWidth>=z[i].minWidth){s=z[i].size;break}}
 if(typeof p.fontSize==="number"&&isFinite(p.fontSize))s=Math.min(${READER_FONT_SIZE.max},Math.max(${READER_FONT_SIZE.min},Math.round(p.fontSize)));
 r.style.setProperty("--reader-font-size",s+"px");
 r.style.setProperty("--reader-line-height",String(o(${JSON.stringify(READER_LINE_HEIGHTS)},p.lineHeight,d.lineHeight)));
-var w=${JSON.stringify(READER_WIDTH_VALUES)}[o(${JSON.stringify(READER_WIDTHS)},p.width,d.width)];
-r.style.setProperty("--reader-measure",String(w.measure));
-r.style.setProperty("--reader-gutter",w.gutter);
 }catch(e){}})();`

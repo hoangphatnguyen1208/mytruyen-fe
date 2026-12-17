@@ -24,6 +24,26 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 221.2 83.2% 53.3%;
     --radius: 0.5rem;
+    /* Shared page width across .container (tailwind.config.ts) and the reader's default column. */
+    --page-max-width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --page-max-width: 768px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --page-max-width: 1024px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    :root {
+      --page-max-width: 1200px;
+    }
   }
 
   .dark {
@@ -124,18 +144,53 @@
 /* Reader text. Sizes come from CSS variables set with the reader's preferences. */
 @layer components {
   /*
-   * The column is a number of text sizes wide, so larger text gets a wider column and a line
-   * keeps about the same number of characters. Phones: the column fills the screen and the
-   * width setting picks the side margin.
+   * Reader column width is fixed per device and independent of font size, so changing text size
+   * never shifts the page width. Default ("Vừa") matches --page-max-width and px-4 (1rem) used
+   * by .container across the rest of the site.
    */
   .reader-column {
-    max-width: calc(var(--reader-measure, 46) * var(--reader-font-size, 20px));
-    padding-inline: var(--reader-gutter, 1rem);
+    width: 100%;
+    max-width: var(--page-max-width);
+    padding-inline: 1rem;
   }
 
-  @media (min-width: 640px) {
-    .reader-column {
-      padding-inline: 2rem;
+  html[data-reader-width='narrow'] .reader-column {
+    padding-inline: 1.5rem;
+  }
+
+  html[data-reader-width='wide'] .reader-column {
+    padding-inline: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    html[data-reader-width='narrow'] .reader-column {
+      max-width: 640px;
+      padding-inline: 1rem;
+    }
+
+    html[data-reader-width='wide'] .reader-column {
+      max-width: 960px;
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html[data-reader-width='narrow'] .reader-column {
+      max-width: 800px;
+    }
+
+    html[data-reader-width='wide'] .reader-column {
+      max-width: 1120px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    html[data-reader-width='narrow'] .reader-column {
+      max-width: 800px;
+    }
+
+    html[data-reader-width='wide'] .reader-column {
+      max-width: 1400px;
     }
   }
 
