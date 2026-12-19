@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback, useTransition } from 'react'
+import { useEffect, useRef, useState, useCallback, useTransition } from 'react'
 import { ChevronRight, Loader, Search, AlertTriangle } from 'lucide-react'
 import Link from '@/components/link'
 import { ChapterDetail } from '@/types/api'
@@ -40,9 +40,11 @@ interface Props {
     slug?: string
     chapter_count?: number
   }
+  /** Incremented by parent after a manual update check adds new chapters. */
+  refreshVersion?: number
 }
 
-export function ChaptersList({ story }: Props) {
+export function ChaptersList({ story, refreshVersion = 0 }: Props) {
   const [isPending, startTransition] = useTransition()
   const [searchInputValue, setSearchInputValue] = useState('')
   const debouncedSearchTerm = useDebounce(searchInputValue, 300) // 300ms debounce
@@ -99,6 +101,17 @@ export function ChaptersList({ story }: Props) {
       })
     })
   }, [debouncedSearchTerm, setFilters])
+
+  const lastRefreshVersion = useRef(refreshVersion)
+  useEffect(() => {
+    if (refreshVersion === lastRefreshVersion.current) return
+    lastRefreshVersion.current = refreshVersion
+    if (currentPage !== 1 && filters.sort === '-index') {
+      setPage(1)
+    } else {
+      refresh()
+    }
+  }, [refreshVersion, currentPage, filters.sort, setPage, refresh])
 
   // Handle sort order change
   const handleSortChange = useCallback(

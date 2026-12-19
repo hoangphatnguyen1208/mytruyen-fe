@@ -67,6 +67,7 @@ export interface Story {
   created_at: string
   updated_at: string
   published_at?: string
+  last_checked_at?: string | null
   published?: number
   user_id?: number
   object_type?: string
@@ -89,6 +90,19 @@ export interface LatestStory {
   genre: string | null
   chapter_count: number
   new_chap_at: string
+}
+
+export interface BookCheckUpdateResult {
+  book_id: number
+  status: 'updated' | 'up_to_date' | 'cooldown' | 'not_found_on_source'
+  added_chapters: number
+  chapter_count: number
+  word_count: number
+  status_name: string | null
+  new_chap_at: string | null
+  last_checked_at: string | null
+  latest_chapter_index: number | null
+  retry_after_seconds: number
 }
 
 export interface HotStory {

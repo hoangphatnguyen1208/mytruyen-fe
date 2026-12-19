@@ -1,5 +1,6 @@
 import {
   AiSearchResult,
+  BookCheckUpdateResult,
   Genre,
   LatestStory,
   Story,
@@ -113,23 +114,27 @@ export const api = {
     /**
      * Get a story by its slug
      */
-    getBySlug: async (slug: string): Promise<Story | null> => {
+    getBySlug: async (
+      slug: string,
+      options?: { fresh?: boolean },
+    ): Promise<Story | null> => {
       try {
         const cacheKey = `story_${slug}`
 
-        // Check cache first
-        const cachedStory = apiCache.get<Story>(cacheKey)
-        if (cachedStory) {
-          return cachedStory
+        if (!options?.fresh) {
+          const cachedStory = apiCache.get<Story>(cacheKey)
+          if (cachedStory) {
+            return cachedStory
+          }
         }
         const res = await fetchWithMiddleware(
           `${API_BASE_URL_V1}/books/slug/${slug}`,
+          options?.fresh ? { cache: 'no-store' } : undefined,
         )
         const data = await res.json()
         const book = data.data || null
 
-        // Cache the response for 10 minutes
-        if (book) {
+        if (book && !options?.fresh) {
           apiCache.set(cacheKey, book, 10 * 60 * 1000)
         }
 
@@ -138,6 +143,37 @@ export const api = {
         console.error('Error fetching story:', error)
         return null
       }
+    },
+
+    /**
+     * Trigger a backend update check against the upstream source (browser-side call).
+     */
+    checkUpdate: async (
+      bookId: number | string,
+      slug?: string,
+    ): Promise<BookCheckUpdateResult> => {
+      const res = await fetch(`${API_BASE_URL_V1}/books/id/${bookId}/check-update`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+      })
+      const payload = await res.json().catch(() => null)
+      if (!res.ok || !payload?.data) {
+        throw new Error(
+          payload?.message || `Không thể kiểm tra cập nhật (HTTP ${res.status})`,
+        )
+      }
+      const result = payload.data as BookCheckUpdateResult
+      if (slug) {
+        apiCache.invalidate(`story_${slug}`)
+      }
+      apiCache.invalidate(`book_${bookId}`)
+      if (result.added_chapters > 0) {
+        apiCache.invalidatePaginatedResource(bookId)
+        apiCache.invalidateByPrefix(`chapter_source_${bookId}_`)
+      }
+      return result
     },
 
     /**
